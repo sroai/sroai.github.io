@@ -26,7 +26,8 @@ follow one unified vocabulary, described in [Data Format](/ai-epic-background/da
 | `mcpart_lambda` | reco | Λ MC truth |
 | `reco_particles` | reco | reconstructed particles |
 | `reco_dis` | reco | reconstructed DIS kinematics |
-| `reco_ff_lambda` | reco | Λ far-forward reconstruction |
+| `reco_ff_lambda` | reco | far-forward Λ → n π⁰ reconstruction (ZDC) |
+| `reco_charged_lambda` | reco | far-forward Λ → p π⁻ candidates (EICrecon 1.44 and later) |
 | `lambda_acceptance` | reco | per-event Λ → p π⁻ acceptance |
 | `comb_candidates` | reco | p/π⁻ combinatorics candidates (+ `comb_candidates_events`) |
 | `acceptance_ppim` | sim | p π⁻ acceptance (+ `acceptance_ppim_prot_hits`, `acceptance_ppim_pimin_hits`) |

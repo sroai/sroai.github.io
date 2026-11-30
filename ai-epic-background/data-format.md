@@ -74,7 +74,7 @@ is generated from one list, which the eic2ai CI checks against the columns eic2a
 | [`mc_dis`](#mc-dis) | event: generator DIS kinematics | reco |
 | [`event_index`](#event-index) | processed event | any |
 | [`reco_dis`](./csv-schema#reco_dis) | event: reconstructed DIS kinematics by seven methods, with truth | reco |
-| `mcpart_lambda`, `lambda_acceptance`, `reco_ff_lambda`, `acceptance_ppim`, `acceptance_npi0`, `combinatorics_ppim`, `comb_candidates` | Λ analysis tables | reco or sim |
+| `mcpart_lambda`, `lambda_acceptance`, `reco_ff_lambda`, `reco_charged_lambda`, `acceptance_ppim`, `acceptance_npi0`, `combinatorics_ppim`, `comb_candidates` | Λ analysis tables | reco or sim |
 
 The Λ and DIS roles serve the [Meson Structure](https://jeffersonlab.github.io/meson-structure/)
 analyses; the [CSV Schema](./csv-schema#mcpart_lambda) page lists their columns.

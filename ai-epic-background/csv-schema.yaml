@@ -12,7 +12,7 @@
 layout:   # the diagram: three columns of boxes, top to bottom, and a band of boxes below them
   left: [trk_hits, cal_hits, calo_clusters]
   center: [event_index, mc_dis, mc_particles]
-  right: [reco_particles, reco_dis, reco_ff_lambda]
+  right: [reco_particles, reco_dis, reco_ff_lambda, reco_charged_lambda]
   bottom: [mcpart_lambda, lambda_acceptance, acceptance_ppim, acceptance_ppim_prot_hits, acceptance_ppim_pimin_hits,
            acceptance_npi0, combinatorics_ppim, comb_candidates, comb_candidates_events]
 
@@ -478,9 +478,9 @@ files:
       mc_lam_mom_x:        momentum x of the true Λ (first in MCParticles) [GeV/c]
       mc_lam_mom_y:        momentum y of the true Λ (first in MCParticles) [GeV/c]
       mc_lam_mom_z:        momentum z of the true Λ (first in MCParticles) [GeV/c]
-      ff_lam_mom_x:        momentum x of the far-forward Λ (first in ReconstructedLambdas) [GeV/c]
-      ff_lam_mom_y:        momentum y of the far-forward Λ (first in ReconstructedLambdas) [GeV/c]
-      ff_lam_mom_z:        momentum z of the far-forward Λ (first in ReconstructedLambdas) [GeV/c]
+      ff_lam_mom_x:        momentum x of the far-forward Λ → n π⁰ (first in ReconstructedLambdaCandidates; ReconstructedLambdas before EICrecon 1.44) [GeV/c]
+      ff_lam_mom_y:        momentum y of the far-forward Λ → n π⁰ (first in ReconstructedLambdaCandidates; ReconstructedLambdas before EICrecon 1.44) [GeV/c]
+      ff_lam_mom_z:        momentum z of the far-forward Λ → n π⁰ (first in ReconstructedLambdaCandidates; ReconstructedLambdas before EICrecon 1.44) [GeV/c]
       mc_beam_prot_mom_x:  momentum x of the true beam proton [GeV/c]
       mc_beam_prot_mom_y:  momentum y of the true beam proton [GeV/c]
       mc_beam_prot_mom_z:  momentum z of the true beam proton [GeV/c]
@@ -517,13 +517,13 @@ files:
     row: one far-forward Λ reconstructed as n γ γ
     needs: reco
     prefixes:
-      lam: the far-forward Λ (ReconstructedLambdas)
+      lam: the far-forward Λ (ReconstructedLambdaCandidates; ReconstructedLambdas before EICrecon 1.44)
       neut: its neutron
       gamone: its first photon
       gamtwo: its second photon
     columns:
       evt:                   entry number in the input file; joins every file of one input
-      # the far-forward Λ (ReconstructedLambdas)
+      # the far-forward Λ (ReconstructedLambdaCandidates; ReconstructedLambdas before EICrecon 1.44)
       lam_index:             index in its collection
       lam_pdg:               PDG code assigned by reconstruction
       lam_charge:            electric charge [e]
@@ -635,6 +635,104 @@ files:
       gamtwo_cov_yt:         covariance matrix element yt (EDM4eic covMatrix)
       gamtwo_cov_zt:         covariance matrix element zt (EDM4eic covMatrix)
       gamtwo_cov_tt:         covariance matrix element tt (EDM4eic covMatrix)
+
+  reco_charged_lambda:
+    row: one far-forward Λ → p π⁻ candidate (a proton candidate paired with a π⁻ candidate)
+    needs: reco
+    keys: [evt, lam_collection, lam_index]
+    prefixes:
+      lam: the Λ candidate
+      prot: its proton
+      pimin: its π⁻
+    columns:
+      evt:                       entry number in the input file; joins every file of one input
+      # the Λ candidate
+      lam_collection:            collection of the candidate — ReconstructedChargedLambdas (real track seeding) or ReconstructedTruthSeededChargedLambdas (truth-seeded tracks); the same decay can be in both
+      lam_index:                 index in lam_collection
+      lam_pdg:                   3122, set by the reconstruction
+      lam_charge:                electric charge [e]
+      lam_energy:                energy of the pair under the (p, π⁻) mass hypothesis [GeV]
+      lam_mass:                  p π⁻ invariant mass, inside the algorithm's window around the Λ mass [GeV/c²]
+      lam_mom_x:                 momentum x [GeV/c]
+      lam_mom_y:                 momentum y [GeV/c]
+      lam_mom_z:                 momentum z [GeV/c]
+      lam_ref_pos_x:             midpoint of the closest approach of the two daughter lines, the decay vertex estimate, x [mm]
+      lam_ref_pos_y:             midpoint of the closest approach of the two daughter lines, the decay vertex estimate, y [mm]
+      lam_ref_pos_z:             midpoint of the closest approach of the two daughter lines, the decay vertex estimate, z [mm]
+      lam_pid_goodness:          goodness of the PID hypothesis
+      lam_type:                  particle type flag
+      lam_n_clusters:            clusters attached
+      lam_n_tracks:              tracks attached
+      lam_n_particles:           daughter particles (2)
+      lam_n_particle_ids:        ParticleID hypotheses
+      lam_cov_xx:                covariance matrix element xx (EDM4eic covMatrix)
+      lam_cov_xy:                covariance matrix element xy (EDM4eic covMatrix)
+      lam_cov_xz:                covariance matrix element xz (EDM4eic covMatrix)
+      lam_cov_yy:                covariance matrix element yy (EDM4eic covMatrix)
+      lam_cov_yz:                covariance matrix element yz (EDM4eic covMatrix)
+      lam_cov_zz:                covariance matrix element zz (EDM4eic covMatrix)
+      lam_cov_xt:                covariance matrix element xt (EDM4eic covMatrix)
+      lam_cov_yt:                covariance matrix element yt (EDM4eic covMatrix)
+      lam_cov_zt:                covariance matrix element zt (EDM4eic covMatrix)
+      lam_cov_tt:                covariance matrix element tt (EDM4eic covMatrix)
+      # its proton
+      prot_collection:           collection of the proton — ReconstructedChargedParticles or ReconstructedTruthSeededChargedParticles (central and B0 tracks), ForwardRomanPotRecParticles, ForwardOffMRecParticles
+      prot_index:                index in prot_collection; one proton can be in several candidates
+      prot_pdg:                  PDG code assigned by reconstruction
+      prot_charge:               electric charge [e]
+      prot_energy:               energy [GeV]
+      prot_mass:                 mass [GeV/c²]
+      prot_mom_x:                momentum x [GeV/c]
+      prot_mom_y:                momentum y [GeV/c]
+      prot_mom_z:                momentum z [GeV/c]
+      prot_ref_pos_x:            reference point x [mm]
+      prot_ref_pos_y:            reference point y [mm]
+      prot_ref_pos_z:            reference point z [mm]
+      prot_pid_goodness:         goodness of the PID hypothesis
+      prot_type:                 particle type flag
+      prot_n_clusters:           clusters attached
+      prot_n_tracks:             tracks attached
+      prot_n_particles:          daughter particles
+      prot_n_particle_ids:       ParticleID hypotheses
+      prot_cov_xx:               covariance matrix element xx (EDM4eic covMatrix)
+      prot_cov_xy:               covariance matrix element xy (EDM4eic covMatrix)
+      prot_cov_xz:               covariance matrix element xz (EDM4eic covMatrix)
+      prot_cov_yy:               covariance matrix element yy (EDM4eic covMatrix)
+      prot_cov_yz:               covariance matrix element yz (EDM4eic covMatrix)
+      prot_cov_zz:               covariance matrix element zz (EDM4eic covMatrix)
+      prot_cov_xt:               covariance matrix element xt (EDM4eic covMatrix)
+      prot_cov_yt:               covariance matrix element yt (EDM4eic covMatrix)
+      prot_cov_zt:               covariance matrix element zt (EDM4eic covMatrix)
+      prot_cov_tt:               covariance matrix element tt (EDM4eic covMatrix)
+      # its π⁻
+      pimin_collection:          collection of the π⁻ — ReconstructedChargedParticles or ReconstructedTruthSeededChargedParticles
+      pimin_index:               index in pimin_collection; one π⁻ can be in several candidates
+      pimin_pdg:                 PDG code assigned by reconstruction
+      pimin_charge:              electric charge [e]
+      pimin_energy:              energy [GeV]
+      pimin_mass:                mass [GeV/c²]
+      pimin_mom_x:               momentum x [GeV/c]
+      pimin_mom_y:               momentum y [GeV/c]
+      pimin_mom_z:               momentum z [GeV/c]
+      pimin_ref_pos_x:           reference point x [mm]
+      pimin_ref_pos_y:           reference point y [mm]
+      pimin_ref_pos_z:           reference point z [mm]
+      pimin_pid_goodness:        goodness of the PID hypothesis
+      pimin_type:                particle type flag
+      pimin_n_clusters:          clusters attached
+      pimin_n_tracks:            tracks attached
+      pimin_n_particles:         daughter particles
+      pimin_n_particle_ids:      ParticleID hypotheses
+      pimin_cov_xx:              covariance matrix element xx (EDM4eic covMatrix)
+      pimin_cov_xy:              covariance matrix element xy (EDM4eic covMatrix)
+      pimin_cov_xz:              covariance matrix element xz (EDM4eic covMatrix)
+      pimin_cov_yy:              covariance matrix element yy (EDM4eic covMatrix)
+      pimin_cov_yz:              covariance matrix element yz (EDM4eic covMatrix)
+      pimin_cov_zz:              covariance matrix element zz (EDM4eic covMatrix)
+      pimin_cov_xt:              covariance matrix element xt (EDM4eic covMatrix)
+      pimin_cov_yt:              covariance matrix element yt (EDM4eic covMatrix)
+      pimin_cov_zt:              covariance matrix element zt (EDM4eic covMatrix)
+      pimin_cov_tt:              covariance matrix element tt (EDM4eic covMatrix)
 
   lambda_acceptance:
     row: one event, with the Λ → p π⁻ acceptance ledger

@@ -25,6 +25,7 @@ The first 100 events of that file. Every file has the column `evt`; the rows of 
 | [`reco_particles`](./csv-schema#reco_particles) | one reconstructed particle | 2 | 21 |
 | [`reco_dis`](./csv-schema#reco_dis) | one event, with reconstructed and true DIS kinematics | 1 | 100 |
 | [`reco_ff_lambda`](./csv-schema#reco_ff_lambda) | one far-forward Λ reconstructed as n γ γ (none in this sample) | 0 | 109 |
+| [`reco_charged_lambda`](./csv-schema#reco_charged_lambda) | one far-forward Λ → p π⁻ candidate (a proton candidate paired with a π⁻ candidate) (the sample predates this file) | 0 | 85 |
 | [`mcpart_lambda`](./csv-schema#mcpart_lambda) | one generated Λ with its decay products | 1.9 | 115 |
 | [`lambda_acceptance`](./csv-schema#lambda_acceptance) | one event, with the Λ → p π⁻ acceptance ledger | 1 | 25 |
 | [`acceptance_ppim`](./csv-schema#acceptance_ppim) | one event with a Λ → p π⁻, with per-detector hit flags | 0.7 | 97 |

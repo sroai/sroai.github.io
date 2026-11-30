@@ -149,7 +149,13 @@ def details(summary, body, opened=False):
 file_rows = []
 for lane in ("left", "center", "right", "bottom"):
     for role in schema["layout"][lane]:
-        note = " (none in this sample)" if counts[role]["rows"] == 0 else ""
+        if role not in counts:
+            # A file added to eic2ai after the sample was converted (reco_charged_lambda needs EICrecon 1.44):
+            # the sample has no such file, the column count comes from the schema.
+            counts[role] = {"rows": 0, "columns": len(schema["files"][role]["columns"])}
+            note = " (the sample predates this file)"
+        else:
+            note = " (none in this sample)" if counts[role]["rows"] == 0 else ""
         file_rows.append(f"| [`{role}`](./csv-schema#{role}) | {schema['files'][role]['row']}{note} | "
                          f"{per_event(role)} | {counts[role]['columns']} |")
 

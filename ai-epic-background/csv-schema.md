@@ -17,6 +17,11 @@ The columns are those of eic2ai with the 2026-11 changes. Files converted before
 `clu_link_index`, `elec_epz_*`, `mc_vtx_*` and the `mc_lam_*` / `mc_elec_index` columns of `reco_dis`, and
 their `calo_clusters.clu_index` holds what is now `clu_link_index`.
 
+Added 2026-12, for files reconstructed with EICrecon 1.44 or later: `reco_charged_lambda`, the far-forward
+Λ → p π⁻ candidates. From the same version the far-forward Λ → n π⁰ collection is named
+`ReconstructedLambdaCandidates`; `reco_ff_lambda` and the `ff_lam_*` columns of `reco_dis` read it, and
+`ReconstructedLambdas` in older files.
+
 <CsvSchema :schema="schema" />
 
 ## Reading the diagram
