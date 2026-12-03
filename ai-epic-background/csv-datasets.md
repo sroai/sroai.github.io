@@ -40,11 +40,17 @@ names. All four roles share `evt` as the join key.
 | --- | --- | --- | --- | --- |
 | `meson-structure-2026-06/csv-2026-09-bkg-phase10/<beam>` | k-Λ exclusive, background-mixed 2 µs frames | 10x100, 10x130, 18x275 | `trk_hits`, `cal_hits`, `reco_dis`, `event_index` | `config-phase10-cal.yaml`, `config-phase10-cal-18x275.yaml` |
 | `disnc-2026-07-background/csv-2026-09-phase12/10x100_minQ2_<N>` | DIS/NC of campaign 26.07.1, background-mixed | 10x100, `minQ2` = 1, 10, 100 | `trk_hits`, `cal_hits`, `reco_dis`, `event_index` | `config-phase12-disnc.yaml` |
+| `meson-structure-2026-12/csv-reco/<beam>` | K⁺Λ signal alone, 100,000 events per beam | 5x41, 9x100, 9x130, 9x275 | all 16 roles of the config (19 files per stem) | `config-msf-26-12.yaml` |
+| `meson-structure-2026-12/csv-tfb200ns/<beam>` | K⁺Λ in 200 ns TimeframeBuilder frames, signal in crossing 1 | 9x100, 9x130, 9x275 | same as `csv-reco` | `config-msf-26-12.yaml` |
+| `meson-structure-2026-12/csv-tfb2us/<beam>` | K⁺Λ in 2 µs TimeframeBuilder frames, signal on a random crossing | 9x100, 9x130, 9x275 (199 of 200 files) | as `csv-reco` without `mc_particles` (18 files per stem) | `config-msf-26-12.yaml` |
 
-Both live under `/work/eic3/users/romanov/`; the configs are in
+All live under `/work/eic3/users/romanov/`; the configs are in
 [JeffersonLab/msf-simulation-pipeline](https://github.com/JeffersonLab/msf-simulation-pipeline)
 `configs/`.
 
+- **Campaign 2026-12**: roles, sizes, background pools and known gaps are on
+  its [campaign page](/ai-epic-background/campaign_2026-12/). Before you count
+  Λ candidates in its `reco_ff_lambda`, read the LFHCAL note there.
 - **18x275 is 400 zips, not 428** — 100 stems × 4 roles. Seven of the 107 RECO
   files of the campaign are damaged at the source (five truncated, two never
   closed, so the `podio_metadata` tree is missing) and eic2ai refuses them;

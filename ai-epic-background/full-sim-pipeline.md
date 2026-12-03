@@ -27,9 +27,11 @@ the same to every stage.
 | `02_root_hepmc_pin_convert.py` | — (CLI flags) | same | The same conversion written with the official `pyHepMC3` bindings; the code also writes the K⁺Λ final state |
 | `10_create_afterburner_jobs.py` | `afterburner` | `*.hepmc` → `*.hepmc3.tree.root` | `abconv` with the IP6 `--preset` picked from the beam energy in the file name |
 | `11_create_background_jobs.py` | `bg_merger` | `*.hepmc3.tree.root` → `*.bg.hepmc3.tree.root` | `SignalBackgroundMerger`: one signal event plus Poisson-sampled background per 2 µs frame |
-| `20_create_npsim_jobs.py` | `npsim` | `*.hepmc3.tree.root` → `*.edm4hep.root` | `npsim` with `Geant4TVEicParticleHandler` and `epic_craterlake_<energy>.xml` |
+| `13_create_timeframe_builder_jobs.py <block>` | any frame block, e.g. `tfb_200ns`, `tfb_2us` | `*.edm4hep.root` signal + stage-23 pools → `*.edm4hep.root` frames | TimeframeBuilder (`timeframe_builder`): exactly one signal event per frame, on a pinned or random crossing of the EIC bunch pattern, plus background sampled from the pools at the cocktail rates; also background-only frames |
+| `20_create_npsim_jobs.py` | `npsim` | `*.hepmc3.tree.root` → `*.edm4hep.root` | `npsim` with `npsim.particle_handler` (default `Geant4TVUserParticleHandler`; one handler per campaign) and `<detector_config>_<energy>.xml` |
 | `21_create_npsim_saveall_jobs.py` | `npsim_saveall` | `*.hepmc3.tree.root` → `*.edm4hep.root` | `npsim` with an empty user particle handler (see [saveall](/ai-epic-background/full-sim-pipeline-campaigns#saveall-variant)) |
 | `22_create_npsim_background_jobs.py` | `npsim_background` | `*.bg.hepmc3.tree.root` → `*.edm4hep.root` | `npsim` on merged frames, with alternative stable/decay status lists for the background sources |
+| `23_create_npsim_bgsource_jobs.py` | `npsim_bgsource` | cocktail JSON → `pools/<energy>/<source>/*.edm4hep.root` | `npsim` on each background source alone (empty particle handler): the per-source pools that stage 13 mixes |
 | `30_create_eicrecon_jobs.py` | `eicrecon` | `*.edm4hep.root` → `*.edm4eic.root` | `eicrecon`, plus any extra `-P` options from `eicrecon.flags` |
 | `40_csv_convert.py <stage>` | any `csv_*` block | `*.edm4eic.root` / `*.edm4hep.root` → `<stem>.<role>.csv[.zip]` | `csv_convert/` ROOT macros (default) or the `eic2ai` program — see below |
 | `50_create_analysis_jobs.py` | — (`csv_output`, `analysis_output`) | CSV → analysis output | Legacy directory-based job per energy over all CSVs |
@@ -81,7 +83,20 @@ particles.
 Its successor, [eic/TimeframeBuilder](https://github.com/eic/TimeframeBuilder), merges
 either HepMC3 or simulated EDM4hep events into timeframes and is being prepared for
 ePIC production (status on [Backgrounds](/ai-epic-background/background#timeframebuilder)).
-The pipeline does not call it; stage 11 invokes `SignalBackgroundMerger`.
+
+## TimeframeBuilder frames (stages 23 and 13)
+
+Since campaign 2026-11 the meson-structure campaigns mix after Geant4 rather
+than before it. Stage 23 runs each background source of the cocktail through
+`npsim` alone, into per-source pools. Stage 13 then calls `timeframe_builder` on
+the background-free signal of stage 20 and those pools. A config can carry
+several frame blocks, one per frame flavour: for example, `tfb_200ns` (20
+crossings, signal pinned to crossing 1) and `tfb_2us` (2 µs, signal on a random
+crossing) in `config-msf-26-12.yaml`. The resulting files go through stage 30
+and stage 40 like any other simulation output. See
+[campaign 2026-12](/ai-epic-background/campaign_2026-12/) for a full production.
+Stages 11 and 22 (`SignalBackgroundMerger` before Geant4) remain for the
+earlier background campaigns.
 
 ## CSV conversion (stage 40)
 

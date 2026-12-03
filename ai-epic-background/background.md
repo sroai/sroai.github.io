@@ -11,10 +11,14 @@ generator  →  abconv (afterburner)  →  SignalBackgroundMerger  →  npsim  �
                                           source tagged with a
                                           generator-status offset)
 ```
-This is the chain our pipeline runs (stages 10 → 11 → 22 → 30).
-Our stage 11 calls the `SignalBackgroundMerger` binary from
+This is the chain of our earlier background campaigns (stages 10 → 11 → 22 → 30).
+Stage 11 calls the `SignalBackgroundMerger` binary from
 [eic/HEPMC\_Merger](https://github.com/eic/HEPMC_Merger). Its successor is
 [eic/TimeframeBuilder](https://github.com/eic/TimeframeBuilder) (executable `timeframe_builder`).
+The meson-structure campaigns since 2026-11 mix after Geant4 instead:
+stage 23 simulates each source alone, then stage 13 runs `timeframe_builder` on
+those pools and the simulated signal (stages 10 → 20, 23 → 13 → 30; see
+[campaign 2026-12](/ai-epic-background/campaign_2026-12/)).
 :::
 
 ## The big picture

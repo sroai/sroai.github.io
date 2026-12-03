@@ -12,7 +12,7 @@ after a new Rucio campaign, run the `update-data-md` skill: it queries Rucio,
 digests the DIDs with `scripts/summarize_rucio_dids.py`, and guides authoring
 the strips (labels, colours, and tooltips are set by hand).
 
-_Last updated: **2026-09-29**_
+_Last updated: **2026-12-03** (campaign 2026-12 added; Rucio strips as of 2026-09-29)_
 
 ## Conventions
 
@@ -36,6 +36,55 @@ _Last updated: **2026-09-29**_
   current ones.
 
 <!-- BEGIN STRIPS -->
+
+## Campaign 2026-12
+
+**Meson-structure K⁺Λ in TimeframeBuilder frames**
+
+<DidStrips
+  didpath="/work/eic3/users/romanov/meson-structure-2026-12/"
+  version="2026-12"
+  name="reco-tfb200ns, reco-tfb2us, reco"
+>
+  <Tags color="violet" desc="Signal physics process">
+    <Tag desc="Meson structure function, K⁺Λ Sullivan process (eic_mesonsf_generator), generator files of campaign 2026-07">K⁺Λ</Tag>
+  </Tags>
+  <Tags color="sky" desc="Beam energy (e × p, GeV)">
+    <Tag desc="e 5 × p 41 GeV — signal only, 200 files × 500 events">5x41</Tag>
+    <Tag desc="e 9 × p 100 GeV — signal, 200 ns and 2 µs frames, 200 files × 500 each">9x100</Tag>
+    <Tag desc="e 9 × p 130 GeV — signal, 200 ns and 2 µs frames, 200 files × 500 each">9x130</Tag>
+    <Tag desc="e 9 × p 275 GeV — signal and 200 ns frames 200 files, 2 µs frames 199 files × 500 each">9x275</Tag>
+  </Tags>
+  <Tags color="orange" desc="Background">
+    <Tag desc="20 crossings (203 ns), signal pinned to crossing 1; per-source Geant4 pools mixed by TimeframeBuilder">200 ns frames</Tag>
+    <Tag desc="2 µs (197 crossings), signal on a random filled crossing">2 µs frames</Tag>
+    <Tag desc="The K⁺Λ event alone, no background">signal only</Tag>
+  </Tags>
+  <More color="slate">
+    <Tag desc="epic 26.12.0, epic_craterlake_no_zdc_lyso geometry per beam energy (no ZDC LYSO crystals)">epic_craterlake_no_zdc_lyso</Tag>
+    <Tag desc="EICrecon 1.44.0 in eicdev/eic-full:2026-12">EICrecon 1.44.0</Tag>
+    <Tag desc="npsim particle handler of the whole campaign">Geant4TVUserParticleHandler</Tag>
+    <Tag desc="CSV by eic2ai: csv-reco, csv-tfb200ns, csv-tfb2us next to each reco directory">eic2ai CSV</Tag>
+  </More>
+  <Dids>
+/work/eic3/users/romanov/meson-structure-2026-12/reco/5x41
+/work/eic3/users/romanov/meson-structure-2026-12/reco/9x100
+/work/eic3/users/romanov/meson-structure-2026-12/reco/9x130
+/work/eic3/users/romanov/meson-structure-2026-12/reco/9x275
+/work/eic3/users/romanov/meson-structure-2026-12/reco-tfb200ns/9x100
+/work/eic3/users/romanov/meson-structure-2026-12/reco-tfb200ns/9x130
+/work/eic3/users/romanov/meson-structure-2026-12/reco-tfb200ns/9x275
+/work/eic3/users/romanov/meson-structure-2026-12/reco-tfb2us/9x100
+/work/eic3/users/romanov/meson-structure-2026-12/reco-tfb2us/9x130
+/work/eic3/users/romanov/meson-structure-2026-12/reco-tfb2us/9x275
+  </Dids>
+</DidStrips>
+
+Our production on the JLab work disk, not on Rucio: 100,000 K⁺Λ events per
+beam, alone and in 200 ns and 2 µs frames with machine background. Every
+`reco*` directory has its simulation (`dd4hep*`) and eic2ai CSVs (`csv-reco`,
+`csv-tfb200ns`, `csv-tfb2us`) beside it. Layout, roles, background pools and
+known gaps are on the [campaign page](/ai-epic-background/campaign_2026-12/).
 
 
 ## Campaign 26.07.1

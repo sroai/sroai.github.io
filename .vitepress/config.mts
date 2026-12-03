@@ -61,6 +61,7 @@ export default defineConfig({
                     text: 'Campaigns',
                     collapsed: false,
                     items: [
+                        { text: '2026-12 meson structure', link: '/ai-epic-background/campaign_2026-12/' },
                         { text: '26.04.1 (earlier)', link: '/ai-epic-background/campaign_2026-04/' },
                     ]
                 },

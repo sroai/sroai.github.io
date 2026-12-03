@@ -10,6 +10,7 @@ no base files. The file is also the record of what ran where.
 
 | Config file | Stages and notes |
 | --- | --- |
+| `config-msf-26-12.yaml` | Meson-structure, December 2026, image `eicdev/eic-full:2026-12` (epic 26.12.0, EICrecon 1.44.0), geometry `epic_craterlake_no_zdc_lyso`: 100k K⁺Λ events per energy (first 100 generator files of 2026-07) through `afterburner` → `npsim`; per-source pools (`npsim_bgsource`); TimeframeBuilder frames `tfb_200ns` (signal in crossing 1) and `tfb_2us`; `eicrecon` and eic2ai CSV (`csv_signal`, `csv_tfb200ns`, `csv_tfb2us`) on all three. Energies 5x41 (signal only), 9x100, 9x130, 9x275. See [campaign 2026-12](/ai-epic-background/campaign_2026-12/) |
 | `config-msf-26-11.yaml` | Meson-structure, November 2026, `eic_xl:26.11-stable`: 40k K⁺Λ events per energy (first 500 events of the first 80 files of 2026-07) through `npsim` alone, per-source background pools (`npsim_bgsource`), then TimeframeBuilder frames (stage 13 with the block name: `tfb_2us`, `tfb_200ns` with the signal pinned at t = 0, `bkg_2us` background-only). Stops at EDM4hep. Energies 5x41 (signal only), 9x100, 9x130, 9x275 |
 | `config-msf-26-07.yaml` | Meson-structure, July 2026: `afterburner` → `npsim` → `eicrecon` (B0 truth-seeding `flags`) → `csv_dd4hep`, `csv_eicrecon`, `csv_cal` (paired). Energies 5x41, 9x100, 9x130, 9x275 |
 | `config-msf-26-07-background.yaml` | Same signal with ePIC background cocktails: `afterburner` → `bg_merger` → `npsim_background` → `eicrecon` → `csv_eicrecon` |
@@ -145,12 +146,16 @@ file exists.
 ## "saveall" variant
 
 `21_create_npsim_saveall_jobs.py` differs from stage 20 in one option:
-`--part.userParticleHandler=""` instead of `Geant4TVEicParticleHandler`. The
-EIC handler keeps, beyond the tracking volume, the far-forward and far-backward
-particles and the particles with calorimeter hits. Stage 20 used the stock
-`Geant4TVUserParticleHandler` up to campaign 2026-12; that handler drops every
-particle created outside the tracking volume, far-forward Λ decays included,
-and is not used any more. With the empty handler, secondaries created
+`--part.userParticleHandler=""` instead of the campaign's handler
+(`npsim.particle_handler`, default DD4hep's `Geant4TVUserParticleHandler`, the
+handler of every campaign so far; a campaign never changes it midway). That
+handler drops from the `MCParticles` truth record every secondary created
+outside the tracking volume (ePIC `tracking_volume`: the central tracker region
+plus a 36 m × 15 cm extrusion along the ion beamline). npsim's own default,
+`Geant4TVEicParticleHandler`, applies the same volume filter, then also drops
+secondaries below 100 MeV that end beyond z = 3.35 m or before z = −1.75 m
+without a tracker hit, and keeps low-energy particles that made a hit, such as
+optical photons. With the empty handler, secondaries created
 anywhere in the detector (calorimeter showers, beam pipe, magnets) can stay in
 `MCParticles`, subject to `npsim`'s general keep rules, and outputs are larger.
 Stage 22 (`npsim_background`) runs with the empty handler as well.

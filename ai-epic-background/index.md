@@ -33,8 +33,9 @@ ML training and detector-occupancy studies. It has three parts:
 ```
 generator HepMC
   → abconv (afterburner)        *.hepmc3.tree.root       stage 10
-  → SignalBackgroundMerger      *.bg.hepmc3.tree.root    stage 11 (background campaigns)
+  → SignalBackgroundMerger      *.bg.hepmc3.tree.root    stage 11 (earlier background campaigns)
   → npsim                       *.edm4hep.root           stage 20 / 22
+  → TimeframeBuilder frames     *.edm4hep.root           stage 13, pools from stage 23 (since 2026-11)
   → EICrecon                    *.edm4eic.root           stage 30
   → eic2ai or csv_convert       <stem>.<role>.csv(.zip)  40_csv_convert.py
 ```
@@ -44,7 +45,12 @@ Stage 11 mixes each signal event with the official ePIC background cocktails
 gas) into a 2 µs timeframe with the
 `SignalBackgroundMerger` binary from [eic/HEPMC_Merger](https://github.com/eic/HEPMC_Merger).
 Its successor, [eic/TimeframeBuilder](https://github.com/eic/TimeframeBuilder), is being prepared
-for ePIC production; the pipeline has not switched. Details on the [Backgrounds](/ai-epic-background/background) page.
+for ePIC production. The meson-structure campaigns since 2026-11 use it: stage 23 simulates
+each background source alone, and stage 13 mixes those pools with the simulated signal into
+frames after Geant4. The newest production is
+[campaign 2026-12](/ai-epic-background/campaign_2026-12/): 100,000 K⁺Λ events per beam,
+alone and in 200 ns and 2 µs frames, reconstructed and converted to CSV by eic2ai.
+Details on the [Backgrounds](/ai-epic-background/background) page.
 
 ::: warning XRootD needs a 5.9+ client with TLS
 JLab XRootD (`root://dtn2304.jlab.org:8443`) accepts only XRootD clients 5.9 and newer,
@@ -69,6 +75,8 @@ Both problems show as `Login failed: Got invalid login response`: an older clien
 - [Available Datasets](/ai-epic-background/data) — background-mixed datasets on Rucio.
 - [CSV Datasets](/ai-epic-background/csv-datasets) — where the converted CSVs are,
   which converter wrote them and which roles each directory holds.
+- [Campaign 2026-12](/ai-epic-background/campaign_2026-12/) — K⁺Λ signal, 200 ns and
+  2 µs TimeframeBuilder frames: contents, paths, background pools, known gaps.
 - [Generator Data Survey](/ai-epic-background/evgen-survey) — which process exists at
   which beam energy, with event counts and crossing-angle state.
 - [AI / ML Datasets](/ai-epic-background/ai-datasets) — loading the CSVs in pandas, numpy
