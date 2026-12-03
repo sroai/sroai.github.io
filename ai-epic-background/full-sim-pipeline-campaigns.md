@@ -145,9 +145,12 @@ file exists.
 ## "saveall" variant
 
 `21_create_npsim_saveall_jobs.py` differs from stage 20 in one option:
-`--part.userParticleHandler=""` instead of `Geant4TVUserParticleHandler`. The
-TV handler drops from the `MCParticles` truth record every secondary created
-outside the tracking volume. With the empty handler, secondaries created
+`--part.userParticleHandler=""` instead of `Geant4TVEicParticleHandler`. The
+EIC handler keeps, beyond the tracking volume, the far-forward and far-backward
+particles and the particles with calorimeter hits. Stage 20 used the stock
+`Geant4TVUserParticleHandler` up to campaign 2026-12; that handler drops every
+particle created outside the tracking volume, far-forward Λ decays included,
+and is not used any more. With the empty handler, secondaries created
 anywhere in the detector (calorimeter showers, beam pipe, magnets) can stay in
 `MCParticles`, subject to `npsim`'s general keep rules, and outputs are larger.
 Stage 22 (`npsim_background`) runs with the empty handler as well.

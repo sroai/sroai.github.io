@@ -27,7 +27,7 @@ the same to every stage.
 | `02_root_hepmc_pin_convert.py` | — (CLI flags) | same | The same conversion written with the official `pyHepMC3` bindings; the code also writes the K⁺Λ final state |
 | `10_create_afterburner_jobs.py` | `afterburner` | `*.hepmc` → `*.hepmc3.tree.root` | `abconv` with the IP6 `--preset` picked from the beam energy in the file name |
 | `11_create_background_jobs.py` | `bg_merger` | `*.hepmc3.tree.root` → `*.bg.hepmc3.tree.root` | `SignalBackgroundMerger`: one signal event plus Poisson-sampled background per 2 µs frame |
-| `20_create_npsim_jobs.py` | `npsim` | `*.hepmc3.tree.root` → `*.edm4hep.root` | `npsim` with `Geant4TVUserParticleHandler` and `epic_craterlake_<energy>.xml` |
+| `20_create_npsim_jobs.py` | `npsim` | `*.hepmc3.tree.root` → `*.edm4hep.root` | `npsim` with `Geant4TVEicParticleHandler` and `epic_craterlake_<energy>.xml` |
 | `21_create_npsim_saveall_jobs.py` | `npsim_saveall` | `*.hepmc3.tree.root` → `*.edm4hep.root` | `npsim` with an empty user particle handler (see [saveall](/ai-epic-background/full-sim-pipeline-campaigns#saveall-variant)) |
 | `22_create_npsim_background_jobs.py` | `npsim_background` | `*.bg.hepmc3.tree.root` → `*.edm4hep.root` | `npsim` on merged frames, with alternative stable/decay status lists for the background sources |
 | `30_create_eicrecon_jobs.py` | `eicrecon` | `*.edm4hep.root` → `*.edm4eic.root` | `eicrecon`, plus any extra `-P` options from `eicrecon.flags` |
