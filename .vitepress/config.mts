@@ -61,6 +61,8 @@ export default defineConfig({
                     text: 'Campaigns',
                     collapsed: false,
                     items: [
+                        { text: 'SRO 26-12 all processes', link: '/ai-epic-background/campaign_sro_2026-12/' },
+                        { text: 'SRO 26-12 dataset names', link: '/ai-epic-background/campaign_sro_2026-12/slugs' },
                         { text: '2026-12 meson structure', link: '/ai-epic-background/campaign_2026-12/' },
                         { text: '26.04.1 (earlier)', link: '/ai-epic-background/campaign_2026-04/' },
                     ]
