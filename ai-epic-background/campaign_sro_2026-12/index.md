@@ -21,11 +21,11 @@ Every form went through EICrecon and was converted to CSV by
 
 | | |
 | --- | --- |
-| Datasets | 218 (50 process names, 205 complete at 2026-12-08 12:25 ET) |
+| Datasets | 218 (50 process names, 218 complete at 2026-12-09 17:48 ET) |
 | Collisions | 2,027,250 in 4,295 files per form; 500 collisions or frames per file (250 for the BeAGLE gold samples) |
 | Collisions per dataset | 20,000 per (process, collision system, beam energy), divided over the generator's sub-samples and rounded up to whole files; fewer where the generator files hold fewer |
 | Forms | collision alone, 200 ns frames, 2 µs frames |
-| Size on the farm | about 38 TB: 2.4 TB simulation, 12.5 TB frames, 12.9 TB reconstruction, 10.2 TB CSV (zip) |
+| Size on the farm | 39.8 TB (measured 2026-12-09): 2.54 TB simulation, 13.1 TB frames, 14.0 TB reconstruction, 10.2 TB CSV (zip) |
 | Beam energies | 9x100, 9x130, 9x275 and 18x275 background; 10 GeV-electron samples (10x100, 10x130, 10x275) use their own geometry and the 9 GeV background of the same hadron energy |
 
 ## Dataset names
@@ -107,11 +107,11 @@ pool of that energy.
 
 ## All datasets
 
-State at 2026-12-08 12:25 ET. A dataset is complete when every stage of its three forms
+State at 2026-12-09 17:48 ET. A dataset is complete when every stage of its three forms
 has all its files. The background-only datasets (`bkg_empty`) have no
 collision, so only frames, their reconstruction and their CSV.
 
-### Background of 9x100 (56 datasets, 51 complete)
+### Background of 9x100 (56 datasets, 56 complete)
 
 | Slug | System | Beams (GeV) | Cut | Collisions | Files per form | State |
 | --- | --- | --- | --- | ---: | ---: | --- |
@@ -122,12 +122,12 @@ collision, so only frames, their reconstruction and their CSV.
 | [`sidis_py6_lhapdf`](./slugs#sidis-py6-lhapdf) | eAu | 9x100 | `x_1e-4to1e-3` | 7,000 | 14 | complete |
 | [`sidis_py6_lhapdf`](./slugs#sidis-py6-lhapdf) | eAu | 9x100 | `x_1e-3to1e-2` | 7,000 | 14 | complete |
 | [`sidis_py6_lhapdf`](./slugs#sidis-py6-lhapdf) | eAu | 9x100 | `x_1e-2to1e-1` | 7,000 | 14 | complete |
-| [`sidis_d0_beagle`](./slugs#sidis-d0-beagle) | eAu | 9x100 | `q2_1` | 20,000 | 80 | in production |
-| [`sidis_ds_beagle`](./slugs#sidis-ds-beagle) | eAu | 9x100 | `q2_1` | 20,000 | 80 | in production |
-| [`sidis_lamc_beagle`](./slugs#sidis-lamc-beagle) | eAu | 9x100 | `q2_1` | 20,000 | 80 | in production |
+| [`sidis_d0_beagle`](./slugs#sidis-d0-beagle) | eAu | 9x100 | `q2_1` | 20,000 | 80 | complete |
+| [`sidis_ds_beagle`](./slugs#sidis-ds-beagle) | eAu | 9x100 | `q2_1` | 20,000 | 80 | complete |
+| [`sidis_lamc_beagle`](./slugs#sidis-lamc-beagle) | eAu | 9x100 | `q2_1` | 20,000 | 80 | complete |
 | [`diff_phi_sartre`](./slugs#diff-phi-sartre) | eAu | 9x100 | `q2_1to10` | 20,000 | 40 | complete |
 | [`diff_rho_sartre`](./slugs#diff-rho-sartre) | eAu | 9x100 | `q2_1to10` | 20,000 | 40 | complete |
-| [`diff_phi_beagle`](./slugs#diff-phi-beagle) | eAu | 9x100 | `q2_1to10000` | 20,000 | 80 | in production |
+| [`diff_phi_beagle`](./slugs#diff-phi-beagle) | eAu | 9x100 | `q2_1to10000` | 20,000 | 80 | complete |
 | [`dis_nc_py8`](./slugs#dis-nc-py8) | ep | 10x100 | `minq2_1` | 5,000 | 10 | complete |
 | [`dis_nc_py8`](./slugs#dis-nc-py8) | ep | 10x100 | `minq2_10` | 5,000 | 10 | complete |
 | [`dis_nc_py8`](./slugs#dis-nc-py8) | ep | 10x100 | `minq2_100` | 5,000 | 10 | complete |
@@ -149,7 +149,7 @@ collision, so only frames, their reconstruction and their CSV.
 | [`sidis_py6ip6`](./slugs#sidis-py6ip6) | ep | 10x100 | `q2_1000to100000` | 5,000 | 10 | complete |
 | [`sidis_d0_py8`](./slugs#sidis-d0-py8) | ep | 10x100 | `q2_1` | 10,000 | 20 | complete |
 | [`sidis_d0_py8`](./slugs#sidis-d0-py8) | ep | 10x100 | `q2_100` | 10,000 | 20 | complete |
-| [`sidis_lamc_py8`](./slugs#sidis-lamc-py8) | ep | 10x100 | `q2_1to10000` | 20,000 | 80 | in production |
+| [`sidis_lamc_py8`](./slugs#sidis-lamc-py8) | ep | 10x100 | `q2_1to10000` | 20,000 | 80 | complete |
 | [`ddis_rapgap`](./slugs#ddis-rapgap) | ep | 10x100 | `norad` | 20,000 | 40 | complete |
 | [`demp_pip_dempgen`](./slugs#demp-pip-dempgen) | ep | 10x100 | `q2_3_10` | 7,000 | 14 | complete |
 | [`demp_pip_dempgen`](./slugs#demp-pip-dempgen) | ep | 10x100 | `q2_10_20` | 7,000 | 14 | complete |
@@ -171,7 +171,7 @@ collision, so only frames, their reconstruction and their CSV.
 | [`spectro_psi2s`](./slugs#spectro-psi2s) | ep | 10x100 | `all` | 20,000 | 40 | complete |
 | [`spectro_x`](./slugs#spectro-x) | ep | 10x100 | `all` | 20,000 | 40 | complete |
 | [`spectro_y`](./slugs#spectro-y) | ep | 10x100 | `all` | 20,000 | 40 | complete |
-### Background of 9x130 (50 datasets, 49 complete)
+### Background of 9x130 (50 datasets, 50 complete)
 
 | Slug | System | Beams (GeV) | Cut | Collisions | Files per form | State |
 | --- | --- | --- | --- | ---: | ---: | --- |
@@ -194,7 +194,7 @@ collision, so only frames, their reconstruction and their CSV.
 | [`sidis_py6_lhapdf`](./slugs#sidis-py6-lhapdf) | ep | 9x130 | `x_1e-4to1e-3` | 7,000 | 14 | complete |
 | [`sidis_py6_lhapdf`](./slugs#sidis-py6-lhapdf) | ep | 9x130 | `x_1e-3to1e-2` | 7,000 | 14 | complete |
 | [`sidis_py6_lhapdf`](./slugs#sidis-py6-lhapdf) | ep | 9x130 | `x_1e-2to1e-1` | 7,000 | 14 | complete |
-| [`sidis_d0_py8`](./slugs#sidis-d0-py8) | ep | 9x130 | `q2_1` | 20,000 | 40 | in production |
+| [`sidis_d0_py8`](./slugs#sidis-d0-py8) | ep | 9x130 | `q2_1` | 20,000 | 40 | complete |
 | [`ddis_rapgap`](./slugs#ddis-rapgap) | ep | 9x130 | `norad_q2_5to1e8` | 10,000 | 20 | complete |
 | [`ddis_rapgap`](./slugs#ddis-rapgap) | ep | 9x130 | `ewrad_q2_5to1e8` | 10,000 | 20 | complete |
 | [`demp_pip_dempgen`](./slugs#demp-pip-dempgen) | ep | 9x130 | `q2_3_10` | 7,000 | 14 | complete |
@@ -225,7 +225,7 @@ collision, so only frames, their reconstruction and their CSV.
 | [`photo_upsilon1s_estarlight`](./slugs#photo-upsilon1s-estarlight) | ep | 9x130 | `q2_0to0p01` | 20,000 | 40 | complete |
 | [`photo_upsilon2s_estarlight`](./slugs#photo-upsilon2s-estarlight) | ep | 9x130 | `q2_0to0p01` | 20,000 | 40 | complete |
 | [`photo_upsilon3s_estarlight`](./slugs#photo-upsilon3s-estarlight) | ep | 9x130 | `q2_0to0p01` | 20,000 | 40 | complete |
-### Background of 9x275 (49 datasets, 45 complete)
+### Background of 9x275 (49 datasets, 49 complete)
 
 | Slug | System | Beams (GeV) | Cut | Collisions | Files per form | State |
 | --- | --- | --- | --- | ---: | ---: | --- |
@@ -246,15 +246,15 @@ collision, so only frames, their reconstruction and their CSV.
 | [`dis_cc_djangoh_rad`](./slugs#dis-cc-djangoh-rad) | ep | 9x275 | `pplus_q2_100to1000` | 3,500 | 7 | complete |
 | [`dis_cc_djangoh_rad`](./slugs#dis-cc-djangoh-rad) | ep | 9x275 | `pplus_q2_1000to3000` | 3,500 | 7 | complete |
 | [`dis_cc_djangoh_rad`](./slugs#dis-cc-djangoh-rad) | ep | 9x275 | `pplus_q2_3000to9000` | 3,500 | 7 | complete |
-| [`dis_nc_py8_eeemcal`](./slugs#dis-nc-py8-eeemcal) | ep | 9x275 | `q2_1toINF` | 20,000 | 40 | in production |
+| [`dis_nc_py8_eeemcal`](./slugs#dis-nc-py8-eeemcal) | ep | 9x275 | `q2_1toINF` | 20,000 | 40 | complete |
 | [`sidis_py6`](./slugs#sidis-py6) | ep | 9x275 | `q2_0to1` | 4,000 | 8 | complete |
 | [`sidis_py6`](./slugs#sidis-py6) | ep | 9x275 | `q2_1to10` | 4,000 | 8 | complete |
 | [`sidis_py6`](./slugs#sidis-py6) | ep | 9x275 | `q2_10to100` | 4,000 | 8 | complete |
 | [`sidis_py6`](./slugs#sidis-py6) | ep | 9x275 | `q2_100to1000` | 4,000 | 8 | complete |
 | [`sidis_py6`](./slugs#sidis-py6) | ep | 9x275 | `q2_1000to100000` | 4,000 | 8 | complete |
-| [`sidis_d0_py8`](./slugs#sidis-d0-py8) | ep | 9x275 | `q2_1` | 20,000 | 40 | in production |
-| [`sidis_ds_py8`](./slugs#sidis-ds-py8) | ep | 9x275 | `q2_1` | 20,000 | 40 | in production |
-| [`sidis_lamc_py8`](./slugs#sidis-lamc-py8) | ep | 9x275 | `q2_1` | 20,000 | 40 | in production |
+| [`sidis_d0_py8`](./slugs#sidis-d0-py8) | ep | 9x275 | `q2_1` | 20,000 | 40 | complete |
+| [`sidis_ds_py8`](./slugs#sidis-ds-py8) | ep | 9x275 | `q2_1` | 20,000 | 40 | complete |
+| [`sidis_lamc_py8`](./slugs#sidis-lamc-py8) | ep | 9x275 | `q2_1` | 20,000 | 40 | complete |
 | [`ddis_rapgap`](./slugs#ddis-rapgap) | ep | 9x275 | `norad_q2_5to1e8` | 10,000 | 20 | complete |
 | [`ddis_rapgap`](./slugs#ddis-rapgap) | ep | 9x275 | `ewrad_q2_5to1e8` | 10,000 | 20 | complete |
 | [`demp_pip_dempgen`](./slugs#demp-pip-dempgen) | ep | 9x275 | `q2_3_10` | 7,000 | 14 | complete |
@@ -278,7 +278,7 @@ collision, so only frames, their reconstruction and their CSV.
 | [`photo_upsilon1s_estarlight`](./slugs#photo-upsilon1s-estarlight) | ep | 9x275 | `q2_0to0p01` | 20,000 | 40 | complete |
 | [`photo_upsilon2s_estarlight`](./slugs#photo-upsilon2s-estarlight) | ep | 9x275 | `q2_0to0p01` | 20,000 | 40 | complete |
 | [`photo_upsilon3s_estarlight`](./slugs#photo-upsilon3s-estarlight) | ep | 9x275 | `q2_0to0p01` | 20,000 | 40 | complete |
-### Background of 18x275 (63 datasets, 60 complete)
+### Background of 18x275 (63 datasets, 63 complete)
 
 | Slug | System | Beams (GeV) | Cut | Collisions | Files per form | State |
 | --- | --- | --- | --- | ---: | ---: | --- |
@@ -317,9 +317,9 @@ collision, so only frames, their reconstruction and their CSV.
 | [`sidis_py6ip6`](./slugs#sidis-py6ip6) | ep | 18x275 | `q2_10to100` | 4,000 | 8 | complete |
 | [`sidis_py6ip6`](./slugs#sidis-py6ip6) | ep | 18x275 | `q2_100to1000` | 4,000 | 8 | complete |
 | [`sidis_py6ip6`](./slugs#sidis-py6ip6) | ep | 18x275 | `q2_1000to100000` | 4,000 | 8 | complete |
-| [`sidis_d0_py8`](./slugs#sidis-d0-py8) | ep | 18x275 | `all` | 20,000 | 40 | in production |
-| [`sidis_lam_py8`](./slugs#sidis-lam-py8) | ep | 18x275 | `all` | 20,000 | 40 | in production |
-| [`sidis_dijet_py6`](./slugs#sidis-dijet-py6) | ep | 18x275 | `pgf_q2_1to20000` | 20,000 | 40 | in production |
+| [`sidis_d0_py8`](./slugs#sidis-d0-py8) | ep | 18x275 | `all` | 20,000 | 40 | complete |
+| [`sidis_lam_py8`](./slugs#sidis-lam-py8) | ep | 18x275 | `all` | 20,000 | 40 | complete |
+| [`sidis_dijet_py6`](./slugs#sidis-dijet-py6) | ep | 18x275 | `pgf_q2_1to20000` | 20,000 | 40 | complete |
 | [`demp_pip_dempgen`](./slugs#demp-pip-dempgen) | ep | 18x275 | `q2_10_20` | 7,000 | 14 | complete |
 | [`demp_pip_dempgen`](./slugs#demp-pip-dempgen) | ep | 18x275 | `q2_20_35` | 7,000 | 14 | complete |
 | [`demp_klam_dempgen`](./slugs#demp-klam-dempgen) | ep | 18x275 | `all` | 20,000 | 40 | complete |
