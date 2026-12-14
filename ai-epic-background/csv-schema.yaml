@@ -66,7 +66,7 @@ files:
       trk_hit_pos_x:       reconstructed hit position x [mm]
       trk_hit_pos_y:       reconstructed hit position y [mm]
       trk_hit_pos_z:       reconstructed hit position z [mm]
-      trk_hit_time:        reconstructed hit time [ns]
+      trk_hit_time:        reconstructed hit time; EICrecon 1.44 and later smear silicon hit times with a Gaussian of σ = 2 µs (MPGD 20 ns, TOF 25 ps), see trk_hit_sim_time for the true time [ns]
       trk_hit_pos_err_xx:  position variance xx [mm²]
       trk_hit_pos_err_yy:  position variance yy [mm²]
       trk_hit_pos_err_zz:  position variance zz [mm²]
@@ -77,6 +77,7 @@ files:
       prt_primary_pdg:      PDG code of that generator particle, 0 with index -1
       prt_primary_child_index: index in MCParticles of the primary's daughter on the chain to prt (the p, π⁻, n or π⁰ for a Λ that Geant4 decays); -1 when prt is the primary
       prt_primary_child_pdg: PDG code of that daughter, 0 with index -1
+      trk_hit_sim_time:    Geant4 time of the simulated hit behind this row, before digitization; in frame samples the time in the frame [ns]
 
   cal_hits:
     row: one calorimeter hit, labeled from the simulated cell
@@ -893,7 +894,7 @@ files:
       pimin_n_parents:              number of parents
       prot_B0TrackerHits:           1 when the proton from the Λ left a hit in B0TrackerHits
       prot_BackwardMPGDEndcapHits:  1 when the proton from the Λ left a hit in BackwardMPGDEndcapHits
-      prot_DIRCBarHits:             1 when the proton from the Λ left a hit in DIRCBarHits
+      prot_DIRCBarHits:             1 when the proton from the Λ left a hit in DIRCBarHits (DIRCHits in 2026-12 and later files)
       prot_DRICHHits:               1 when the proton from the Λ left a hit in DRICHHits
       prot_ForwardMPGDEndcapHits:   1 when the proton from the Λ left a hit in ForwardMPGDEndcapHits
       prot_ForwardOffMTrackerHits:  1 when the proton from the Λ left a hit in ForwardOffMTrackerHits
@@ -901,7 +902,7 @@ files:
       prot_LumiSpecTrackerHits:     1 when the proton from the Λ left a hit in LumiSpecTrackerHits
       prot_MPGDBarrelHits:          1 when the proton from the Λ left a hit in MPGDBarrelHits
       prot_OuterMPGDBarrelHits:     1 when the proton from the Λ left a hit in OuterMPGDBarrelHits
-      prot_RICHEndcapNHits:         1 when the proton from the Λ left a hit in RICHEndcapNHits
+      prot_RICHEndcapNHits:         1 when the proton from the Λ left a hit in RICHEndcapNHits (PFRICHHits in 2026-12 and later files)
       prot_SiBarrelHits:            1 when the proton from the Λ left a hit in SiBarrelHits
       prot_TOFBarrelHits:           1 when the proton from the Λ left a hit in TOFBarrelHits
       prot_TOFEndcapHits:           1 when the proton from the Λ left a hit in TOFEndcapHits
@@ -916,7 +917,7 @@ files:
       prot_LFHCALHits:              1 when the proton from the Λ left a hit in LFHCALHits
       pimin_B0TrackerHits:          1 when the π⁻ from the Λ left a hit in B0TrackerHits
       pimin_BackwardMPGDEndcapHits: 1 when the π⁻ from the Λ left a hit in BackwardMPGDEndcapHits
-      pimin_DIRCBarHits:            1 when the π⁻ from the Λ left a hit in DIRCBarHits
+      pimin_DIRCBarHits:            1 when the π⁻ from the Λ left a hit in DIRCBarHits (DIRCHits in 2026-12 and later files)
       pimin_DRICHHits:              1 when the π⁻ from the Λ left a hit in DRICHHits
       pimin_ForwardMPGDEndcapHits:  1 when the π⁻ from the Λ left a hit in ForwardMPGDEndcapHits
       pimin_ForwardOffMTrackerHits: 1 when the π⁻ from the Λ left a hit in ForwardOffMTrackerHits
@@ -924,7 +925,7 @@ files:
       pimin_LumiSpecTrackerHits:    1 when the π⁻ from the Λ left a hit in LumiSpecTrackerHits
       pimin_MPGDBarrelHits:         1 when the π⁻ from the Λ left a hit in MPGDBarrelHits
       pimin_OuterMPGDBarrelHits:    1 when the π⁻ from the Λ left a hit in OuterMPGDBarrelHits
-      pimin_RICHEndcapNHits:        1 when the π⁻ from the Λ left a hit in RICHEndcapNHits
+      pimin_RICHEndcapNHits:        1 when the π⁻ from the Λ left a hit in RICHEndcapNHits (PFRICHHits in 2026-12 and later files)
       pimin_SiBarrelHits:           1 when the π⁻ from the Λ left a hit in SiBarrelHits
       pimin_TOFBarrelHits:          1 when the π⁻ from the Λ left a hit in TOFBarrelHits
       pimin_TOFEndcapHits:          1 when the π⁻ from the Λ left a hit in TOFEndcapHits
@@ -946,7 +947,7 @@ files:
     columns:
       evt:             entry number in the input file; joins every file of one input
       lam_index:       index of the Λ in MCParticles
-      hit_collection:  sim hit collection name
+      hit_collection:  sim hit collection name, the flag column's name for collections renamed later (DIRCBarHits, RICHEndcapNHits)
       hit_index:       index of the hit in that collection
       hit_pos_x:       hit position x [mm]
       hit_pos_y:       hit position y [mm]
@@ -963,7 +964,7 @@ files:
     columns:
       evt:             entry number in the input file; joins every file of one input
       lam_index:       index of the Λ in MCParticles
-      hit_collection:  sim hit collection name
+      hit_collection:  sim hit collection name, the flag column's name for collections renamed later (DIRCBarHits, RICHEndcapNHits)
       hit_index:       index of the hit in that collection
       hit_pos_x:       hit position x [mm]
       hit_pos_y:       hit position y [mm]
