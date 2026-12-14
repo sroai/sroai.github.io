@@ -72,7 +72,8 @@ Both problems show as `Login failed: Got invalid login response`: an older clien
 - [CSV Convert](/ai-epic-background/csv-convert) — eic2ai and the ROOT macros, roles and
   how to run them.
 - [Data Format](/ai-epic-background/data-format) — column layout of every CSV role.
-- [Available Datasets](/ai-epic-background/data) — background-mixed datasets on Rucio.
+- [Available Datasets](/ai-epic-background/available-datasets) — our datasets for machine learning (SRO 26-12, meson structure K⁺Λ).
+- [ePIC Official](/ai-epic-background/data) — official background-mixed datasets on Rucio.
 - [CSV Datasets](/ai-epic-background/csv-datasets) — where the converted CSVs are,
   which converter wrote them and which roles each directory holds.
 - [Campaign 2026-12](/ai-epic-background/campaign_2026-12/) — K⁺Λ signal, 200 ns and

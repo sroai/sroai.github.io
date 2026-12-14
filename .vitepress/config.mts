@@ -23,7 +23,7 @@ export default defineConfig({
         logo: { src: '/logo/sro-ai-emblem-192.png', alt: 'SRO AI' },
         nav: [
             { text: 'Home', link: '/' },
-            { text: 'Data', link: '/ai-epic-background/data' },
+            { text: 'Data', link: '/ai-epic-background/available-datasets' },
             {
                 text: 'Projects',
                 items: [
@@ -45,6 +45,7 @@ export default defineConfig({
                         { text: 'Overview', link: '/ai-epic-background/' },
                         { text: 'Data Format', link: '/ai-epic-background/data-format' },
                         { text: 'CSV Schema', link: '/ai-epic-background/csv-schema' },
+                        { text: 'EICrecon Resolutions', link: '/ai-epic-background/eicrecon-resolutions' },
                         { text: 'CSV Example Event', link: '/ai-epic-background/csv-example' },
                     ]
                 },
@@ -52,7 +53,8 @@ export default defineConfig({
                     text: 'Data',
                     collapsed: false,
                     items: [
-                        { text: 'Available Datasets', link: '/ai-epic-background/data' },
+                        { text: 'Available Datasets', link: '/ai-epic-background/available-datasets' },
+                        { text: 'ePIC Official', link: '/ai-epic-background/data' },
                         { text: 'CSV Datasets', link: '/ai-epic-background/csv-datasets' },
                         { text: 'Generator Data Survey', link: '/ai-epic-background/evgen-survey' },
                     ]

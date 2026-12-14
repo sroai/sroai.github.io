@@ -1,0 +1,404 @@
+# eicrecon-resolutions.yaml: the resolutions and thresholds EICrecon assumes when it digitizes and reconstructs
+# simulated hits, one entry per detector, with the source line of every value.
+#
+# Rendered by eicrecon-resolutions.md (loader: eicrecon-resolutions.data.mts). Meant to be read by scripts and AI
+# agents as well: every quantity is a map with a number (sigma or value), its unit and a one-line note.
+#
+# Fields of a detector entry:
+#   name        plain name of the detector
+#   csv         the names this detector carries in the eic2ai CSVs: trk_hit_system_name (trk_hits) or
+#               cal_hit_collection (cal_hits)
+#   collections EDM4hep/EDM4eic collection names: sim (Geant4 hits), raw (digitized), rec (reconstructed)
+#   algorithm   the EICrecon digitization algorithm
+#   time        Gaussian sigma added to the Geant4 hit time (unless the note says otherwise)
+#   position    uncertainty of the reconstructed hit position (trackers: cell pitch / sqrt(12))
+#   energy      energy resolution of one cell or hit; calorimeters: sigma/E = a/sqrt(E) (+) b (+) c/E, E in GeV,
+#               terms added in quadrature
+#   threshold   the cut below which a deposit or cell is dropped
+#   other       further settings that change what reaches the CSV (noise, ADC range, integration window)
+#   stored      what the CSV error columns hold for these hits, measured on campaign files
+#   changed     a change of the value in a recent EICrecon release
+#   source      file:line in EICrecon at the tag below
+#
+# Units: ns, ps, µs for time; mm, µm for length; keV, MeV, GeV for energy.
+
+eicrecon: v1.44.0
+image: eicdev/eic-full:2026-12 (SRO 26-12 and meson-structure-2026-12)
+checked: 2026-12-11
+source_base: https://github.com/eic/EICrecon/blob/v1.44.0/
+about: >-
+  Values are read from the EICrecon v1.44.0 source (detector plugins in src/detectors/ and the algorithms in
+  src/algorithms/). Pixel and strip sizes come from the ePIC geometry and are confirmed by the errors stored in
+  the 2026-12 CSVs (csv-reco/dis_nc_py8/ep_18x275/q2_1to10, file c0000). EICrecon releases before v1.44.0 used
+  other tracker time values; see the "changed" notes.
+
+groups:
+  - id: tracking
+    title: Tracking
+    text: >-
+      Silicon (MAPS) layers carry a 2 µs time smearing since v1.44.0, which models the sensor integration time; their
+      hit times in the CSV spread from about −6 to +10 µs around the true time. MPGD layers carry 20 ns.
+      The tracker CSV names are matched to the detectors by their stored errors.
+    detectors:
+      - name: Silicon vertex barrel (SVT inner barrel)
+        csv: [VertexBarrel_0]
+        collections: {sim: VertexBarrelHits, raw: SiBarrelVertexRawHits, rec: SiBarrelVertexRecHits}
+        algorithm: SiliconTrackerDigi
+        time: {sigma: 2000, unit: ns, note: "Gaussian; the earliest smeared time of a cell is kept"}
+        position: {sigma: 5.8, unit: µm, note: "20 µm pixel / √12"}
+        energy: {text: "summed per cell", note: "no smearing"}
+        threshold: {value: 0.54, unit: keV, note: "per Geant4 deposit"}
+        other:
+          - "noise hits: 2e-7 per pixel per event, time stamp 0; in the RecHits, not in trk_hits (no Geant4 hit to associate)"
+        stored: "trk_hit_time_err = 2000 ns; trk_hit_pos_err_xx = yy = 3.33e-5 mm²; zz = 0"
+        changed: "v1.44.0 (PR 3012): time 8 ns → 2 µs, stored error 10 ns → 2 µs"
+        source: src/detectors/BVTX/BVTX.cc:29
+      - name: Silicon barrel tracker (SVT outer barrel)
+        csv: [TrackerBarrel_0, TrackerBarrel_1]
+        collections: {sim: SiBarrelHits, raw: SiBarrelRawHits, rec: SiBarrelTrackerRecHits}
+        algorithm: SiliconTrackerDigi
+        time: {sigma: 2000, unit: ns, note: "Gaussian; the earliest smeared time of a cell is kept"}
+        position: {sigma: 5.8, unit: µm, note: "20 µm pixel / √12"}
+        energy: {text: "summed per cell", note: "no smearing"}
+        threshold: {value: 0.54, unit: keV, note: "per Geant4 deposit"}
+        other:
+          - "noise hits: 2e-7 per pixel per event, time stamp 0; in the RecHits, not in trk_hits (no Geant4 hit to associate)"
+        stored: "trk_hit_time_err = 2000 ns; trk_hit_pos_err_xx = yy = 3.33e-5 mm²"
+        changed: "v1.44.0 (PR 3012): time 8 ns → 2 µs"
+        source: src/detectors/BTRK/BTRK.cc:28
+      - name: Silicon endcap disks (SVT)
+        csv: [TrackerEndcapN_0, TrackerEndcapN_1, TrackerEndcapN_2, TrackerEndcapP_0, TrackerEndcapP_1, TrackerEndcapP_2]
+        collections: {sim: TrackerEndcapHits, raw: SiEndcapTrackerRawHits, rec: SiEndcapTrackerRecHits}
+        algorithm: SiliconTrackerDigi
+        time: {sigma: 2000, unit: ns, note: "Gaussian; the earliest smeared time of a cell is kept"}
+        position: {sigma: 5.8, unit: µm, note: "20 µm pixel / √12"}
+        energy: {text: "summed per cell", note: "no smearing"}
+        threshold: {value: 0.54, unit: keV, note: "per Geant4 deposit"}
+        other:
+          - "noise hits: 2e-7 per pixel per event, time stamp 0; in the RecHits, not in trk_hits (no Geant4 hit to associate)"
+        stored: "trk_hit_time_err = 2000 ns; trk_hit_pos_err_xx = yy = 3.33e-5 mm²"
+        changed: "v1.44.0 (PR 3012): time 8 ns → 2 µs"
+        source: src/detectors/ECTRK/ECTRK.cc:28
+      - name: MPGD barrel (CyMBaL)
+        csv: [TrackerBarrel_2]
+        collections: {sim: MPGDBarrelHits, raw: MPGDBarrelRawHits, rec: MPGDBarrelRecHits}
+        algorithm: SiliconTrackerDigi (pixel mode, the default MPGD:SiFactoryPattern = 0x3)
+        time: {sigma: 20, unit: ns, note: "Gaussian"}
+        position: {sigma: 150, unit: µm, note: "cell 150 µm × √12 in z, 1 mrad in φ"}
+        energy: {text: "summed per cell", note: "no smearing"}
+        threshold: {value: 100, unit: eV}
+        stored: "trk_hit_time_err = 20 ns; pos_err_xx ≈ 0.027, yy = 0.0225 mm²"
+        changed: "v1.44.0 (PR 3012): 10 ns → 20 ns"
+        source: src/detectors/MPGD/MPGD.cc:104
+      - name: Outer MPGD barrel
+        csv: [TrackerBarrel_5]
+        collections: {sim: OuterMPGDBarrelHits, raw: OuterMPGDBarrelRawHits, rec: OuterMPGDBarrelRecHits}
+        algorithm: SiliconTrackerDigi (pixel mode, default)
+        time: {sigma: 20, unit: ns, note: "Gaussian"}
+        position: {sigma: 150, unit: µm, note: "cell 150 µm × √12"}
+        energy: {text: "summed per cell", note: "no smearing"}
+        threshold: {value: 100, unit: eV}
+        stored: "trk_hit_time_err = 20 ns; pos_err_xx = yy = 0.0225 mm²"
+        changed: "v1.44.0 (PR 3012): 10 ns → 20 ns"
+        source: src/detectors/MPGD/MPGD.cc:104
+      - name: MPGD endcaps (backward, forward)
+        csv: [TrackerEndcapN_4, TrackerEndcapP_5]
+        collections: {sim: "BackwardMPGDEndcapHits, ForwardMPGDEndcapHits", raw: "BackwardMPGDEndcapRawHits, ForwardMPGDEndcapRawHits", rec: "BackwardMPGDEndcapRecHits, ForwardMPGDEndcapRecHits"}
+        algorithm: SiliconTrackerDigi
+        time: {sigma: 20, unit: ns, note: "Gaussian"}
+        position: {sigma: 150, unit: µm, note: "cell 150 µm × √12"}
+        energy: {text: "summed per cell", note: "no smearing"}
+        threshold: {value: 100, unit: eV}
+        stored: "trk_hit_time_err = 20 ns; pos_err_xx = yy = 0.0225 mm²"
+        changed: "v1.44.0 (PR 3012): 10 ns → 20 ns"
+        source: src/detectors/MPGD/MPGD.cc:243
+
+  - id: far-forward-tracking
+    title: Far-forward and luminosity trackers
+    text: >-
+      AC-LGAD sensors, 30 ps time resolution.
+    detectors:
+      - name: B0 tracker
+        csv: [B0Tracker_Station_1]
+        collections: {sim: B0TrackerHits, raw: B0TrackerRawHits, rec: B0TrackerRecHits}
+        algorithm: SiliconTrackerDigi
+        time: {sigma: 30, unit: ps}
+        position: {sigma: 20, unit: µm, note: "70 µm pixel / √12"}
+        energy: {text: "summed per cell", note: "no smearing"}
+        threshold: {value: 5, unit: keV}
+        stored: "trk_hit_time_err = 0.03 ns; pos_err_xx = yy = 4.08e-4 mm²"
+        source: src/detectors/B0TRK/B0TRK.cc:28
+      - name: Off-momentum trackers
+        csv: [ForwardOffMTracker_station_1, ForwardOffMTracker_station_2, ForwardOffMTracker_station_3, ForwardOffMTracker_station_4]
+        collections: {sim: ForwardOffMTrackerHits, raw: ForwardOffMTrackerRawHits, rec: ForwardOffMTrackerRecHits}
+        algorithm: SiliconTrackerDigi
+        time: {sigma: 30, unit: ps}
+        position: {sigma: 144, unit: µm, note: "0.5 mm pixel / √12"}
+        energy: {text: "summed per cell", note: "no smearing"}
+        threshold: {value: 10, unit: keV}
+        stored: "trk_hit_time_err = 0.03 ns; pos_err_xx = yy = 0.0208 mm²"
+        source: src/detectors/FOFFMTRK/FOFFMTRK.cc:31
+      - name: Roman pots
+        csv: [ForwardRomanPot_Station_1, ForwardRomanPot_Station_2]
+        collections: {sim: ForwardRomanPotHits, raw: ForwardRomanPotRawHits, rec: ForwardRomanPotRecHits}
+        algorithm: SiliconTrackerDigi
+        time: {sigma: 30, unit: ps}
+        position: {sigma: 72, unit: µm, note: "0.25 mm pixel / √12"}
+        energy: {text: "summed per cell", note: "no smearing"}
+        threshold: {value: 10, unit: keV}
+        stored: "trk_hit_time_err = 0.03 ns; pos_err_xx = yy = 0.0052 mm²"
+        source: src/detectors/RPOTS/RPOTS.cc:35
+      - name: Luminosity spectrometer tracker
+        collections: {sim: LumiSpecTrackerHits, raw: LumiSpecTrackerRawHits}
+        algorithm: SiliconTrackerDigi
+        time: {sigma: 30, unit: ps, note: "the far-forward AC-LGAD value"}
+        position: {text: "pixel / √12", note: "pixel size from the geometry"}
+        threshold: {value: 10, unit: keV}
+        other:
+          - "not in the eic2ai CSVs"
+        source: src/detectors/LUMISPECTRK/LUMISPECTRK.cc:32
+
+  - id: time-of-flight
+    title: Time of flight (AC-LGAD)
+    text: >-
+      The hits that reach tracking come from charge sharing → SiliconTrackerDigi → TrackerHitReconstruction. The
+      LGAD pulse and EICROC/CFD chains run as well, but their output (TOFBarrelADCTDC, TOFEndcapADCTDC) is not used
+      by any reconstruction. The 2026-12 trk_hits CSVs hold no TOF rows: eic2ai still asks for the pre-1.44
+      collection names (see the Q60 plan).
+    detectors:
+      - name: Barrel TOF
+        collections: {sim: TOFBarrelHits, raw: TOFBarrelSharedRawHits, rec: TOFBarrelSharedRecHits}
+        algorithm: SiliconChargeSharing + SiliconTrackerDigi
+        time: {sigma: 25, unit: ps}
+        position: {text: "pitch / √12", note: "cells 0.5 mm × 10 mm (geometry)"}
+        energy: {text: "shared over neighbour cells", note: "Gaussian sharing σ set to 0.5 × pitch; acts as 0.25 × pitch (erf factor in SiliconChargeSharing)"}
+        threshold: {value: 6, unit: keV, note: "per shared cell; digitization threshold 0"}
+        changed: "v1.44.0 (PR 3012): stored error 10 ns → 25 ps"
+        source: src/detectors/BTOF/BTOF.cc:71
+      - name: Endcap TOF
+        collections: {sim: TOFEndcapHits, raw: TOFEndcapSharedRawHits, rec: TOFEndcapSharedRecHits}
+        algorithm: SiliconChargeSharing + SiliconTrackerDigi
+        time: {sigma: 25, unit: ps}
+        position: {text: "pitch / √12", note: "cells 0.5 mm × 0.5 mm (geometry)"}
+        energy: {text: "shared over neighbour cells", note: "sharing σ set to 0.5 × pitch, acts as 0.25 × pitch"}
+        threshold: {value: 6, unit: keV, note: "per shared cell"}
+        changed: "v1.44.0 (PR 3012): stored error 10 ns → 25 ps"
+        source: src/detectors/ECTOF/ECTOF.cc:59
+
+  - id: calorimeters
+    title: Calorimeters
+    text: >-
+      No calorimeter smears time: tRes = 0 everywhere, so the only time degradation is the TDC bin. A cell's time is
+      the earliest contribution of its leading Geant4 hit; all deposits of a cell in a frame are merged (no
+      integration window is set). Energy is smeared once per cell with σ/E = a/√E ⊕ b ⊕ c/E, E = deposited energy
+      in GeV, before the sampling-fraction correction. Cells are dropped in reconstruction below the threshold
+      given here (the digitization "threshold" only decides whether a cell is smeared). Reconstructed hits carry
+      energy and time errors of 0.
+    detectors:
+      - name: Barrel ECal, imaging layers (AstroPix)
+        csv: [EcalBarrelImagingRecHits]
+        collections: {sim: EcalBarrelImagingHits, raw: EcalBarrelImagingRawHits, rec: EcalBarrelImagingRecHits}
+        algorithm: CalorimeterHitDigi
+        time: {text: "not smeared", note: "TDC bin 3.25 ns"}
+        position: {text: "cell centre", note: "pixel size from geometry"}
+        energy: {text: "2 % (b)", note: "a = 0, c = 0"}
+        threshold: {value: 15, unit: keV, note: "deposited; 41 ADC of 0.366 keV above pedestal 14 ± 5"}
+        other: ["ADC 8192 counts over 3 MeV", "sampling fraction 0.00429"]
+        stored: "cal_hit_energy_err = 0, cal_hit_time_err = 0; median |cal_hit_time − sim_time| = 0.70 ns"
+        source: src/detectors/BEMC/BEMC.cc:382
+      - name: Barrel ECal, Pb/ScFi layers
+        csv: [EcalBarrelScFiRecHits]
+        collections: {sim: EcalBarrelScFiHits, rec: EcalBarrelScFiRecHits}
+        algorithm: pulse chain (attenuation → photoelectrons → Landau pulses → noise → CALOROC) + CALOROCRecoLegacy
+        time: {text: "from the two-side TOA", note: "pulse σ 10 ns, 25 ns samples, TOA bin 24.4 ps; time = mean of both ends"}
+        position: {text: "z from the two-end time difference", note: "z = 83.3 mm/ns × (tN − tP) − 417.8 mm"}
+        energy: {text: "photoelectron statistics + noise", note: "Poisson pe from a per-layer lookup table; E = √(E_P × E_N)"}
+        threshold: {text: "TOA threshold 13.1, TOT 200 (ADC units)", note: "a hit needs both ends"}
+        other: ["light attenuation 0.416·e^(−L/747 mm) + 0.584·e^(−L/7522 mm); 160 mm/ns in the fibre + 2 ns", "pulse noise: pedestal 6.1, scale 0.35"]
+        stored: "errors 0; median |cal_hit_time − sim_time| = 24.6 ns"
+        source: src/detectors/BEMC/BEMC.cc:52
+      - name: Barrel HCal
+        csv: [HcalBarrelRecHits]
+        collections: {sim: HcalBarrelHits, raw: HcalBarrelRawHits, rec: HcalBarrelRecHits}
+        algorithm: CalorimeterHitDigi
+        time: {text: "not smeared", note: "TDC bin 1 ps"}
+        position: {text: "cell centre"}
+        energy: {text: "not smeared", note: "eRes empty"}
+        threshold: {value: 0.50, unit: MeV, note: "deposited; 33 ADC of 15.3 keV above pedestal 300 ± 2"}
+        other: ["sampling fraction 0.033"]
+        stored: "errors 0; median |cal_hit_time − sim_time| = 0.3 ps"
+        source: src/detectors/BHCAL/BHCAL.cc:54
+      - name: Backward ECal (PbWO4)
+        csv: [EcalEndcapNRecHits]
+        collections: {sim: EcalEndcapNHits, raw: EcalEndcapNRawHits, rec: EcalEndcapNRecHits}
+        algorithm: CalorimeterHitDigi (SiPM readout)
+        time: {text: "not smeared", note: "TDC bin 10 ps"}
+        position: {text: "cell centre"}
+        energy: {text: "photon statistics only", note: "eRes = 0; 72 photons/MeV × PDE 0.1008 → 7258 pe/GeV, binomial, SiPM saturation 639,744 pixels"}
+        threshold: {value: 4.9, unit: MeV, note: "4 ADC of 1.22 MeV above pedestal 20 ± 1"}
+        other: ["sampling fraction 0.96"]
+        stored: "errors 0; median |cal_hit_time − sim_time| = 2.5 ps"
+        source: src/detectors/EEMC/EEMC.cc:44
+      - name: Backward HCal
+        csv: [HcalEndcapNRecHits]
+        collections: {sim: HcalEndcapNHits, raw: HcalEndcapNRawHits, rec: HcalEndcapNRecHits}
+        algorithm: CalorimeterHitDigi
+        time: {text: "not smeared", note: "TDC bin 10 ps"}
+        position: {text: "cell centre"}
+        energy: {text: "not smeared", note: "eRes empty"}
+        threshold: {value: 0.25, unit: MeV, note: "41 ADC of 6.1 keV above pedestal 10 ± 2 (the source comment says 0.1875 MeV)"}
+        other: ["sampling fraction 0.0095"]
+        stored: "errors 0; median |cal_hit_time − sim_time| = 2.5 ps"
+        source: src/detectors/EHCAL/EHCAL.cc:41
+      - name: Forward ECal (homogeneous description)
+        csv: [EcalEndcapPRecHits]
+        collections: {sim: EcalEndcapPHits, raw: EcalEndcapPRawHits, rec: EcalEndcapPRecHits}
+        algorithm: CalorimeterHitDigi (SiPM readout)
+        time: {text: "not smeared", note: "TDC bin 10 ps"}
+        position: {text: "cell centre"}
+        energy: {text: "11.33 %/√E ⊕ 3 %", note: "plus photon statistics: 1500 pe/GeV, SiPM saturation 638,260 pixels"}
+        threshold: {value: 18.3, unit: MeV, note: "3 ADC of 6.1 MeV above pedestal 200 ± 2.5"}
+        other: ["geometry flag EcalEndcapP_Homogeneous_ScFi = 1 (forward_averaged_homogeneous.xml) selects this branch; the ScFi branch (flag 2) would use 2.2 %"]
+        stored: "errors 0; median |cal_hit_time − sim_time| = 2.5 ps"
+        source: src/detectors/FEMC/FEMC.cc:75
+      - name: Forward HCal insert
+        csv: [HcalEndcapPInsertRecHits]
+        collections: {sim: HcalEndcapPInsertHits, raw: HcalEndcapPInsertRawHits, rec: HcalEndcapPInsertRecHits}
+        algorithm: CalorimeterHitDigi
+        time: {text: "not smeared", note: "TDC bin 10 ps"}
+        position: {text: "cell centre"}
+        energy: {text: "not smeared", note: "eRes empty"}
+        threshold: {value: 0.25, unit: MeV, note: "41 ADC of 6.1 keV above pedestal 10 ± 2"}
+        other: ["sampling fraction 1.0 at hit level; 0.0257 applied to clusters"]
+        stored: "errors 0; median |cal_hit_time − sim_time| = 2.5 ps"
+        source: src/detectors/FHCAL/FHCAL.cc:62
+      - name: Forward HCal (LFHCAL)
+        csv: [LFHCALRecHits]
+        collections: {sim: LFHCALHits, raw: LFHCALRawHits, rec: LFHCALRecHits}
+        algorithm: CalorimeterHitDigi
+        time: {text: "not smeared", note: "TDC bin 10 ps"}
+        position: {text: "cell centre", note: "deposits summed over the layers of one readout tower segment (field layerz)"}
+        energy: {text: "not smeared", note: "eRes empty"}
+        threshold: {value: 0.305, unit: MeV, note: "20 ADC of 15.3 keV above pedestal 50 ± 10"}
+        other: ["sampling fraction 0.019 (first segment) or 0.037"]
+        stored: "errors 0; median |cal_hit_time − sim_time| = 3 ps"
+        source: src/detectors/FHCAL/FHCAL.cc:227
+      - name: B0 ECal (PbWO4)
+        csv: [B0ECalRecHits]
+        collections: {sim: B0ECalHits, raw: B0ECalRawHits, rec: B0ECalRecHits}
+        algorithm: CalorimeterHitDigi
+        time: {text: "not smeared", note: "TDC resolution written as 1e-11 without a unit, i.e. 1e11 counts per ns"}
+        position: {text: "cell centre"}
+        energy: {text: "3.26 %/√E", note: "light yield 145.75 photons/GeV/mm, 6×6 mm² sensors, PDE 0.18"}
+        threshold: {value: 10.4, unit: MeV, note: "1 ADC of 10.4 MeV above pedestal 100 ± 1"}
+        other: ["sampling fraction 0.998"]
+        stored: "errors 0; median |cal_hit_time − sim_time| = 2.5 ps, so the unitless TDC setting does not show in these files"
+        source: src/detectors/B0ECAL/B0ECAL.cc:32
+      - name: ZDC HCal
+        csv: [HcalFarForwardZDCRecHits]
+        collections: {sim: HcalFarForwardZDCHits, raw: HcalFarForwardZDCRawHits, rec: HcalFarForwardZDCRecHits}
+        algorithm: CalorimeterHitDigi
+        time: {text: "not smeared", note: "TDC bin 10 ps"}
+        position: {text: "cell centre"}
+        energy: {text: "not smeared", note: "eRes empty"}
+        threshold: {value: 91.6, unit: keV, note: "3 × pedestal σ: 6 ADC of 15.3 keV above pedestal 400 ± 2"}
+        other: ["sampling fraction 1.0 at hit level"]
+        stored: "errors 0; median |cal_hit_time − sim_time| = 2.5 ps"
+        source: src/detectors/ZDC/ZDC.cc:145
+      - name: ZDC ECal (LYSO)
+        collections: {sim: EcalFarForwardZDCHits, raw: EcalFarForwardZDCRawHits, rec: EcalFarForwardZDCRecHits}
+        algorithm: CalorimeterHitDigi
+        time: {text: "not smeared", note: "TDC bin 10 ps"}
+        energy: {text: "not smeared", note: "eRes empty"}
+        threshold: {value: 0.78, unit: MeV, note: "4 × pedestal σ: 12.8 ADC of 61 keV above pedestal 400 ± 3.2"}
+        other: ["absent from the 2026-12 campaigns: the geometry is epic_craterlake_no_zdc_lyso"]
+        source: src/detectors/ZDC/ZDC.cc:36
+      - name: Luminosity spectrometer ECal and direct photon calorimeter
+        collections: {sim: "EcalLumiSpecHits, LumiDirectPCALHits", raw: "EcalLumiSpecRawHits, LumiDirectPCALRawHits", rec: EcalLumiSpecRecHits}
+        algorithm: CalorimeterHitDigi
+        time: {text: "not smeared", note: "TDC bin 10 ps"}
+        energy: {text: "2 % (b)", note: "a = 0, c = 0"}
+        threshold: {value: 2.44, unit: MeV, note: "spectrometer: 2 ADC of 1.22 MeV; the direct photon calorimeter is digitized only"}
+        other: ["not in the eic2ai CSVs"]
+        source: src/detectors/LUMISPECCAL/LUMISPECCAL.cc:31
+
+  - id: pid
+    title: Particle identification (Cherenkov)
+    text: >-
+      Photon hits are digitized per sensor pixel. The photon time is not smeared; it is cut into TDC bins of 62.5 ps.
+      These detectors are not in the eic2ai hit CSVs.
+    detectors:
+      - name: DIRC
+        collections: {sim: DIRCHits, raw: DIRCRawHits}
+        algorithm: PhotoMultiplierHitDigi
+        time: {text: "not smeared", note: "TDC bin 1/16 ns = 62.5 ps (truncating)"}
+        position: {text: "pixel"}
+        energy: {text: "single photoelectron 80 ± 16 ADC", note: "pedestal 200 ± 3"}
+        threshold: {text: "quantum efficiency off here", note: "applied in npsim's stacking action"}
+        other: ["photons in one pixel within 20 ns are merged"]
+        source: src/detectors/DIRC/DIRC.cc:32
+      - name: Dual-radiator RICH (dRICH)
+        collections: {sim: DRICHHits, raw: DRICHRawHits}
+        algorithm: PhotoMultiplierHitDigi
+        time: {text: "not smeared", note: "TDC bin 62.5 ps (truncating)"}
+        position: {text: "3 mm SiPM pixel", note: "pixel gaps applied"}
+        energy: {text: "single photoelectron 80 ± 16 ADC", note: "pedestal 200 ± 3"}
+        threshold: {text: "quantum efficiency × safety factor 0.7", note: "QE table peaks at 0.40 at 450 nm"}
+        other: ["photons in one pixel within 20 ns are merged", "noise off"]
+        source: src/detectors/DRICH/DRICH.cc:46
+      - name: Proximity-focusing RICH (pfRICH)
+        collections: {sim: PFRICHHits}
+        algorithm: IrtInterface (no raw-hit digitization)
+        time: {text: "not smeared"}
+        threshold: {text: "quantum efficiency and geometric efficiency", note: "from the IRT2 calibration JSON, not in the EICrecon source"}
+        source: src/detectors/RICH-IRT/RICH-IRT.cc:59
+
+  - id: far-backward
+    title: Far backward (low-Q² tagger)
+    detectors:
+      - name: Low-Q² tagger trackers (Timepix)
+        collections: {sim: TaggerTrackerHits, raw: TaggerTrackerRawHits, rec: TaggerTrackerRecHits}
+        algorithm: SiliconTrackerDigi
+        time: {sigma: 2, unit: ns}
+        position: {text: "pixel / √12", note: "pixel size from the geometry"}
+        energy: {text: "summed per cell", note: "no smearing"}
+        threshold: {value: 1.5, unit: keV}
+        other: ["a charge-sharing and pulse branch also runs but feeds no reconstruction", "not in the eic2ai CSVs"]
+        source: src/detectors/LOWQ2/LOWQ2.cc:92
+
+algorithms:
+  SiliconTrackerDigi:
+    applies: >-
+      Adds a Gaussian of σ = timeResolution to the Geant4 time of each deposit, drops deposits below threshold, then
+      sums the deposits of one cell and keeps the earliest smeared time. Default σ is 8 ns when a detector sets none.
+    source: src/algorithms/digi/SiliconTrackerDigi.cc:46
+  TrackerHitReconstruction:
+    applies: >-
+      Places the hit at the cell centre with variance (cell size)²/12 per axis, from the geometry segmentation;
+      time = digitized time; time error = the detector's timeResolution; energy error 0.
+    source: src/algorithms/tracking/TrackerHitReconstruction.cc:71
+  CalorimeterHitDigi:
+    applies: >-
+      Merges all deposits of one cell (no integration window is set). Smears the summed deposit E by
+      σ/E = a/√E ⊕ b ⊕ c/E only when E exceeds "threshold" (cells below are still kept). The cell time is the earliest
+      contribution of the leading Geant4 hit, smeared by tRes (0 for every detector), then put into TDC bins. ADC =
+      pedestal (Gaussian) + E/dynamic range × ADC capacity; SiPM readouts add binomial photon counting and saturation.
+    source: src/algorithms/calorimetry/CalorimeterHitDigi.cc:261
+  CalorimeterHitReco:
+    applies: >-
+      Drops cells whose amplitude is below pedestal + threshold (thresholdValue, or thresholdFactor × pedestal σ),
+      converts ADC back to energy and divides by the sampling fraction, converts TDC to time. Energy and time errors
+      are written as 0.
+    source: src/algorithms/calorimetry/CalorimeterHitReco.cc:181
+  SiliconChargeSharing:
+    applies: >-
+      Spreads each deposit over neighbouring cells with a two-dimensional Gaussian. The integral uses
+      erf(√2·d/σ), which makes the effective Gaussian half as wide as configured.
+    source: src/algorithms/digi/SiliconChargeSharing.cc:153
+  PhotoMultiplierHitDigi:
+    applies: >-
+      Keeps each photon with probability safety factor × quantum efficiency, applies pixel gaps, merges photons of one
+      pixel within hitTimeWindow (20 ns) and gives the group the time of its first photon in TDC bins of
+      timeResolution. A photon arriving in an already hit pixel outside the window is dropped (map insert on an
+      existing key).
+    source: src/algorithms/digi/PhotoMultiplierHitDigi.cc:253

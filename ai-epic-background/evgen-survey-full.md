@@ -16,7 +16,7 @@ inputs needed to mix frames — organised as selection tables: which physics
 process exists at which beam energy, whether the beam crossing angle has been
 applied, and where background can be added. Built from a read-only sweep of
 `/volatile`, `/cache`, `/mss` and Rucio on the JLab farm. See also
-[Available Datasets](/ai-epic-background/data) for the Rucio DID catalogue and
+[ePIC Official Datasets](/ai-epic-background/data) for the Rucio DID catalogue and
 [Backgrounds](/ai-epic-background/background) for the mixing pipeline.
 
 **Date:** 2026-10-15 · **Scope:** 20 beam configurations, 190 physics

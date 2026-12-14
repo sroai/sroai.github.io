@@ -13,7 +13,7 @@ hero:
   actions:
     - theme: brand
       text: Data
-      link: /ai-epic-background/data
+      link: /ai-epic-background/available-datasets
     - theme: alt
       text: GitHub
       link: https://github.com/sroai

@@ -5,7 +5,7 @@ directory holds. The column layout of every role is on
 [Data Format](/ai-epic-background/data-format); loading them in pandas, numpy
 and PyTorch is on [AI / ML Datasets](/ai-epic-background/ai-datasets). The
 `FULL` / `RECO` inputs they were made from are on
-[Available Datasets](/ai-epic-background/data).
+[ePIC Official Datasets](/ai-epic-background/data) and [Available Datasets](/ai-epic-background/available-datasets).
 
 ## Access
 

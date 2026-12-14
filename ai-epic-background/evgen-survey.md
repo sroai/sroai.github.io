@@ -13,7 +13,7 @@ data inventory (section 6) added 2026-10-22 · **Scope:** 2,043 EVGEN directorie
 eic-smear sources. 18x275 and 10x100 are the only energies that are both large
 and mixable.
 
-See also [Available Datasets](/ai-epic-background/data) for the Rucio catalogue
+See also [ePIC Official Datasets](/ai-epic-background/data) for the Rucio catalogue
 of simulated campaigns, [CSV Datasets](/ai-epic-background/csv-datasets) for the
 converted CSVs and [Backgrounds](/ai-epic-background/background) for the mixing
 pipeline. The earlier survey, with the machine-background rate tables and
@@ -575,7 +575,7 @@ and the Year 3 row for early science.
 Mixing after Geant4 (TimeframeBuilder in EDM4hep mode, provenance through
 `SubEventHeaders`) needs every source as a simulated `.edm4hep.root` file. This
 table lists what exists as of 2026-10-22. Rucio partitions follow
-[Available Datasets](/ai-epic-background/data) and a Rucio survey of
+[ePIC Official Datasets](/ai-epic-background/data) and a Rucio survey of
 26.04.1 / 26.07.0 / 26.07.1; the meson-structure rows follow the pipeline
 configs and a local mirror. File counts marked † were not re-verified on
 2026-10-22.

@@ -1,6 +1,8 @@
-# Data
+# ePIC Official Datasets
 
-Available **background-mixed** datasets in Rucio. Source of truth:
+The official ePIC **background-mixed** productions on Rucio. Datasets made by
+the SRO AI group are on [Available Datasets](/ai-epic-background/available-datasets).
+Source of truth:
 
 ```bash
 rucio did list --filter 'is_background_mixed=true' 'epic:*'
@@ -12,7 +14,7 @@ after a new Rucio campaign, run the `update-data-md` skill: it queries Rucio,
 digests the DIDs with `scripts/summarize_rucio_dids.py`, and guides authoring
 the strips (labels, colours, and tooltips are set by hand).
 
-_Last updated: **2026-12-03** (campaign 2026-12 added; Rucio strips as of 2026-09-29)_
+_Last updated: **2026-12-13** (Rucio strips as of 2026-09-29; our campaigns 2026-12 and 2026-06 moved to Available Datasets)_
 
 ## Conventions
 
@@ -36,56 +38,6 @@ _Last updated: **2026-12-03** (campaign 2026-12 added; Rucio strips as of 2026-0
   current ones.
 
 <!-- BEGIN STRIPS -->
-
-## Campaign 2026-12
-
-**Meson-structure K⁺Λ in TimeframeBuilder frames**
-
-<DidStrips
-  didpath="/work/eic3/users/romanov/meson-structure-2026-12/"
-  version="2026-12"
-  name="reco-tfb200ns, reco-tfb2us, reco"
->
-  <Tags color="violet" desc="Signal physics process">
-    <Tag desc="Meson structure function, K⁺Λ Sullivan process (eic_mesonsf_generator), generator files of campaign 2026-07">K⁺Λ</Tag>
-  </Tags>
-  <Tags color="sky" desc="Beam energy (e × p, GeV)">
-    <Tag desc="e 5 × p 41 GeV — signal only, 200 files × 500 events">5x41</Tag>
-    <Tag desc="e 9 × p 100 GeV — signal, 200 ns and 2 µs frames, 200 files × 500 each">9x100</Tag>
-    <Tag desc="e 9 × p 130 GeV — signal, 200 ns and 2 µs frames, 200 files × 500 each">9x130</Tag>
-    <Tag desc="e 9 × p 275 GeV — signal and 200 ns frames 200 files, 2 µs frames 199 files × 500 each">9x275</Tag>
-  </Tags>
-  <Tags color="orange" desc="Background">
-    <Tag desc="20 crossings (203 ns), signal pinned to crossing 1; per-source Geant4 pools mixed by TimeframeBuilder">200 ns frames</Tag>
-    <Tag desc="2 µs (197 crossings), signal on a random filled crossing">2 µs frames</Tag>
-    <Tag desc="The K⁺Λ event alone, no background">signal only</Tag>
-  </Tags>
-  <More color="slate">
-    <Tag desc="epic 26.12.0, epic_craterlake_no_zdc_lyso geometry per beam energy (no ZDC LYSO crystals)">epic_craterlake_no_zdc_lyso</Tag>
-    <Tag desc="EICrecon 1.44.0 in eicdev/eic-full:2026-12">EICrecon 1.44.0</Tag>
-    <Tag desc="npsim particle handler of the whole campaign">Geant4TVUserParticleHandler</Tag>
-    <Tag desc="CSV by eic2ai: csv-reco, csv-tfb200ns, csv-tfb2us next to each reco directory">eic2ai CSV</Tag>
-  </More>
-  <Dids>
-/work/eic3/users/romanov/meson-structure-2026-12/reco/5x41
-/work/eic3/users/romanov/meson-structure-2026-12/reco/9x100
-/work/eic3/users/romanov/meson-structure-2026-12/reco/9x130
-/work/eic3/users/romanov/meson-structure-2026-12/reco/9x275
-/work/eic3/users/romanov/meson-structure-2026-12/reco-tfb200ns/9x100
-/work/eic3/users/romanov/meson-structure-2026-12/reco-tfb200ns/9x130
-/work/eic3/users/romanov/meson-structure-2026-12/reco-tfb200ns/9x275
-/work/eic3/users/romanov/meson-structure-2026-12/reco-tfb2us/9x100
-/work/eic3/users/romanov/meson-structure-2026-12/reco-tfb2us/9x130
-/work/eic3/users/romanov/meson-structure-2026-12/reco-tfb2us/9x275
-  </Dids>
-</DidStrips>
-
-Our production on the JLab work disk, not on Rucio: 100,000 K⁺Λ events per
-beam, alone and in 200 ns and 2 µs frames with machine background. Every
-`reco*` directory has its simulation (`dd4hep*`) and eic2ai CSVs (`csv-reco`,
-`csv-tfb200ns`, `csv-tfb2us`) beside it. Layout, roles, background pools and
-known gaps are on the [campaign page](/ai-epic-background/campaign_2026-12/).
-
 
 ## Campaign 26.07.1
 
@@ -198,56 +150,6 @@ RECO file pairs, 99 frames per file, eic2ai roles `trk_hits`, `cal_hits`,
 The files were staged from tape into `/cache`. They
 carry edm4eic schema 81000 and need the `eic_xl:26.07.0-stable` container — a
 26.06 container reads them with the collections silently missing.
-
-
-## Campaign 2026-06
-
-**Meson-structure k-Λ background**
-
-<DidStrips
-  didpath="/work/eic3/users/romanov/meson-structure-2026-06/reco-background/"
-  version="2026-06"
-  name="reco-background"
->
-  <Tags color="violet" desc="Signal physics process">
-    <Tag desc="Meson structure function, exclusive K⁺Λ (eic_mesonsf_generator)">k-Λ</Tag>
-  </Tags>
-  <Tags color="sky" desc="Beam energy (e × p, GeV)">
-    <Tag desc="e 10 × p 100 GeV — 68 files × 5000 evt">10x100</Tag>
-    <Tag desc="e 10 × p 130 GeV — 43 files × 5000 evt">10x130</Tag>
-    <Tag desc="e 18 × p 275 GeV — 107 files × 5000 evt">18x275</Tag>
-  </Tags>
-  <Tags color="orange" desc="Background">
-    <Tag desc="Background mixed in (has_background=true) with beam effects / afterburner applied">background + beam-effects</Tag>
-  </Tags>
-  <More color="slate">
-    <Tag desc="Detector: ePIC craterlake">epic_craterlake</Tag>
-    <Tag desc="Reconstructed (EICrecon) edm4eic output">RECO</Tag>
-    <Tag desc="Generator: eic_mesonsf_generator">eic_mesonsf_generator</Tag>
-    <Tag desc="Software release: eicdev-eic-full-2026-06-01.sif">eicdev 2026-06-01</Tag>
-    <Tag desc="5000 events per file">5000 evt/file</Tag>
-  </More>
-  <Dids>
-/work/eic3/users/romanov/meson-structure-2026-06/reco-background/10x100
-/work/eic3/users/romanov/meson-structure-2026-06/reco-background/10x130
-/work/eic3/users/romanov/meson-structure-2026-06/reco-background/18x275
-  </Dids>
-</DidStrips>
-
-k-Λ signal reconstructed with background + beam effects — not on Rucio, on the
-JLab work disk (farm paths; the `csvpath` XRootD host does not answer from outside
-JLab, see [CSV Datasets](/ai-epic-background/csv-datasets)). One leaf per beam energy
-of `k_lambda_<beam>_5000evt_*.edm4eic.root`; file counts are in the beam-energy
-tooltips above. The matching simulation files are in `dd4hep-background/<beam>`
-next to `reco-background/`.
-
-CSVs (simulation-pipeline configs, all under
-`/work/eic3/users/romanov/meson-structure-2026-06/`):
-
-| Directory | Config | Converter, roles |
-| --- | --- | --- |
-| `csv-2026-09-background/<beam>` | `config-msf-26-06-background.yaml` | macros: `mc_dis`, `mcpart_lambda`, `reco_particles`, `calo_clusters`, `trk_hits`, `cal_hits` |
-| `csv-2026-09-bkg-phase10/<beam>` | `config-phase10-cal.yaml`, `config-phase10-cal-18x275.yaml` | eic2ai: `trk_hits`, `cal_hits`, `reco_dis`, `event_index`; 10x100 and 10x130 8 files each, 18x275 100 of the 107 (7 RECO files damaged at the source) |
 
 
 ## Campaign 26.05.0

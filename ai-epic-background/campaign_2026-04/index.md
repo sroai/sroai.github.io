@@ -3,7 +3,7 @@
 ::: warning Earlier campaign
 This page records an earlier campaign. Newer background-mixed campaigns
 (26.07.0, 26.07.1) and our local productions are listed on
-[Available Datasets](/ai-epic-background/data), the current catalog.
+[ePIC Official Datasets](/ai-epic-background/data), the current catalog.
 :::
 
 CSV conversion of the **`26.04.1-stable`** ePIC background-mixed campaign.

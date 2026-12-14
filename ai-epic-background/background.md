@@ -350,7 +350,7 @@ The archived campaign driver wrote outputs to
 `xroots://dtn2201.jlab.org//eic/eic2/EPIC/{RECO,FULL,LOG}/<release>/<detector>/...`
 and registered them to Rucio under account `eicprod`, with metadata that
 includes `is_background_mixed: true|false`. The `update-data-md` skill queries
-Rucio with that flag to rebuild [Data](/ai-epic-background/data).
+Rucio with that flag to rebuild [ePIC Official Datasets](/ai-epic-background/data).
 
 Mixed outputs of official campaigns can be browsed at the read endpoint used
 by eic.github.io:
