@@ -54,7 +54,7 @@ collision and adds background events from the pools with their time offsets.
 | Simulation | `npsim`, particle handler `Geant4TVUserParticleHandler` |
 | Frames | TimeframeBuilder; EIC bunch pattern with the abort gap; 18 GeV electrons fill every fourth crossing |
 | Reconstruction | EICrecon of the image, with the per-event time limit switched off (`-Pjana:timeout=0`) |
-| CSV | eic2ai, the 2026-12 build |
+| CSV | eic2ai, the 2026-12 build; `trk_hits` reconverted with eic2ai `e7d538f` on 2026-12-14/15 |
 
 
 ## Background
@@ -77,15 +77,20 @@ pool of that energy.
 EICrecon 1.44.0 smears the silicon tracker hit times with σ = 2 µs, so silicon
 hit times in the CSVs run from about −6 to +10 µs. A 2 µs frame is best read as
 one silicon readout frame, with the silicon hit times left out; MPGD (20 ns), TOF
-and calorimeter times stay meaningful. See
+and calorimeter times stay meaningful. The true time of a tracker hit is in
+`trk_hit_sim_time`. See
 [EICrecon issue 3509](https://github.com/eic/EICrecon/issues/3509) and
 [EICrecon Resolutions](/ai-epic-background/eicrecon-resolutions).
 
 - Calorimeter hits that arrive after the frame end stay in the frame of their
   collision (about 6 % of a collision's calorimeter hits after 2000 ns); hits left
   over from earlier collisions are not simulated.
-- The tracker CSVs (`trk_hits`) have no TOF hits: EICrecon 1.44.0 renamed the TOF
-  collections and this eic2ai build reads the old names.
+- The tracker CSVs (`trk_hits`) were reconverted on 2026-12-14/15 with eic2ai
+  `e7d538f`. The first conversion had no TOF hits: EICrecon 1.44.0 renamed the TOF
+  collections (`TOFBarrelShared*`, `TOFEndcapShared*`) and that eic2ai build read the
+  old names. The reconverted files add the TOF rows and a last column,
+  `trk_hit_sim_time`, the Geant4 time of the simulated hit behind each tracker hit;
+  every other row is unchanged.
 
 ## Known gaps and features
 

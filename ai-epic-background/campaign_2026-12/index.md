@@ -45,7 +45,7 @@ Each frame holds exactly one signal event. Each file holds 500 events or frames.
 | Mixer | TimeframeBuilder, branch `fixed-time-offset-bunch-pattern`: EIC bunch pattern with the abort gap, the signal pinned to a crossing (`fixed_crossing`), beam-attached sources at crossing time + z/c |
 | Generator | `eic_mesonsf_generator`, K⁺Λ (Sullivan process), files of the 2026-07 campaign |
 | `npsim` particle handler | `Geant4TVUserParticleHandler` for every Geant4 run of the campaign. The background pools use an empty handler (all particles kept) |
-| CSV converter | eic2ai, built in the same image |
+| CSV converter | eic2ai, built in the same image; `trk_hits` and `acceptance_ppim` reconverted with eic2ai `e7d538f` on 2026-12-14/15 |
 
 The pipeline config is `configs/config-msf-26-12.yaml` in
 [JeffersonLab/msf-simulation-pipeline](https://github.com/JeffersonLab/msf-simulation-pipeline).
@@ -143,6 +143,17 @@ complete.
 
 ## Known gaps and features
 
+- **`trk_hits` and `acceptance_ppim` were reconverted on 2026-12-14/15** with eic2ai
+  `e7d538f`, after two collection renames the first conversion missed:
+  - EICrecon 1.44.0 renamed the TOF collections (`TOFBarrelShared*`,
+    `TOFEndcapShared*`). `trk_hits` now has the TOF rows and a last column,
+    `trk_hit_sim_time`, the Geant4 time of the simulated hit behind each tracker hit.
+  - epic 26.12 renamed the DIRC and pfRICH simulation hits (`DIRCHits`,
+    `PFRICHHits`). `acceptance_ppim` reads them under its old column names
+    (`prot_DIRCBarHits`, `pimin_DIRCBarHits`, ...); the DIRC flags and hit rows are
+    back (5,909 of the 5x41 signal events gain a DIRC flag). No Λ daughter reaches
+    the pfRICH, so those flags stay 0.
+  - Every other row of both roles is unchanged.
 - **9x275, 2 µs frame file 60 is missing**, so that view has 199 files
   (99,500 frames). EICrecon 1.44 runs out of control on frame 182 of that file
   and needs more than 40 GB of memory. The simulation file
